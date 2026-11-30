@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -91,6 +92,24 @@ function ModalContent({ project, onClose }: { project: Project; onClose: () => v
                 </li>
               ))}
             </ul>
+            {project.screenshots?.map((shot) => (
+              <figure key={shot.src} className="mt-5">
+                <Image src={shot.src} alt={shot.caption} width={shot.width} height={shot.height}
+                  sizes="(max-width: 672px) 90vw, 608px" className="h-auto w-full rounded-lg border border-zinc-700" />
+                <figcaption className="mt-2 text-xs text-zinc-400">{shot.caption}</figcaption>
+              </figure>
+            ))}
+
+            {project.links && (
+              <nav aria-label="프로젝트 링크" className="mt-3 flex flex-wrap gap-4 text-sm">
+                {project.links.map(({ label, href }) => (
+                  <a key={href} href={href} target="_blank" rel="noreferrer" className="text-blue-400 underline">
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            )}
+
           </motion.article>
         </motion.div>
   );

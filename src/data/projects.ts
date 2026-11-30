@@ -8,11 +8,14 @@ export interface Project {
   bullets: string[];
   metrics?: { label: string; value: string }[];
   github?: string;
+  screenshots?: { src: string; caption: string; width: number; height: number }[];
+  links?: { label: string; href: string }[];
 }
 
 export const projects: Project[] = [
   {
     id: "dpre-front",
+    links: [{ label: "dpre.kr", href: "https://dpre.kr/" }],
     order: 1,
     title: "비탈면 유지관리 플랫폼 · dpre.kr",
     period: "2024.12 – 2026.06",
@@ -105,6 +108,7 @@ export const projects: Project[] = [
     description:
       "전자결재 · 예산관리 · ERP · PMS의 미정 업무 규칙 구체화 및 프론트엔드 전담",
     bullets: [
+      "예산 API 변경을 타입·API, 결재 폼·상세, 운영 화면으로 나누어 Claude Code 에이전트 세 개에 병렬로 위임했습니다. 변경 파일과 필드명을 지정하고, 통합 후 화면과 API 사이의 타입 불일치를 수정해 빌드를 확인했습니다.",
       "지출 요청서(품의)와 집행 확정 문서(결의)의 금액이 예산 현황에 함께 합산돼, 같은 지출이 두 번 계산될 수 있었습니다. 최종 승인된 결의만 집행액에 반영하도록 화면을 수정하고 백엔드 담당자와 집계 기준을 맞춰, 요청 금액이 중복 반영되지 않도록 했습니다.",
       "협회는 지출품의를 불러와 결의서를 작성하도록 요구했지만, 이미 처리한 품의를 구분할 기준이 없어 같은 요청을 다시 처리할 수 있었습니다. 이 위험을 제기하고 백엔드 담당자와 품의·결의의 연결 방식과 조회 기준을 구체화했습니다. 승인된 품의 중 아직 결의에 연결되지 않은 건만 선택해 작성하도록 구현해, 지출 요청과 후속 처리가 연결되는 흐름을 만들었습니다.",
       "내가 승인한 문서도 이후 결재자의 처리에 따라 진행·완료·반려 상태가 달라지므로, 내 결재 차례와 문서의 최종 상태를 구분할 필요가 있었습니다. 결재 순서별 화면 표시 기준을 정리해 백엔드 담당자에게 조회 API를 요청하고, 수신함에서 결재 대기 문서와 참여 문서의 진행 상태를 각각 확인하도록 연동했습니다.",
@@ -231,13 +235,40 @@ export const projects: Project[] = [
     description:
       "SK AI Leader Academy 교육 프로젝트 · 외국인 고객 대상 · PM · 서비스 설계 및 AI Agent 검증",
     bullets: [
-      "기존 병원 탐색·상담·예약 서비스를 예약 이후 안내와 후기까지 확장하는 과정에서, 사용자 여정과 기능별 동작·예외 상황을 정리했습니다. 이를 사용자 시나리오·인수조건과 연결해 서비스 설계서를 작성하고, 팀이 구현할 범위와 완료 여부를 판단할 기준을 구체화했습니다.",
+      "기존 병원 탐색·상담·예약 서비스를 예약 이후 안내와 후기까지 확장하는 과정에서, 사용자 여정과 기능별 동작·예외 상황을 정리했습니다. 이를 사용자 시나리오·인수조건과 연결해 서비스 설계서를 작성하고, 팀이 구현할 범위와 완료 여부를 판단할 기준을 구체화했습니다. 최종 검증 결과서에서는 구현 기능 31개 ID를 실제 확인 결과에, 기획 단계의 직원 지원 4개 ID를 인수조건에 연결했습니다.",
       "AI Agent 개선 전후의 응답 시간과 실제 답변을 비교하고 검증 결과서를 작성했습니다. 응답이 빨라져도 검색 조건이 누락되거나 결과 대신 재질문이 반환되는 사례를 확인해, 속도 개선과 기능 성공 여부를 구분했습니다. 측정 조건·응답 원문·판정 근거를 함께 정리해 개선 효과와 남은 문제를 확인할 수 있도록 했습니다.",
       "서비스별 실행 기록과 AI Agent 측정 결과를 함께 확인하기 위해 Loki·Alloy 로그 수집과 Prometheus·Grafana 대시보드를 도입했습니다. 로컬 검증 환경에서 9개 서비스의 로그와 시나리오별 응답 시간을 조회할 수 있게 했습니다.",
     ],
     metrics: [
       { label: "역할", value: "PM · 설계·검증" },
       { label: "로컬 로그 조회", value: "9개 서비스" },
+    ],
+  },
+  {
+    id: "news-insight-agent",
+    order: 11,
+    title: "News Insight Agent · SKTCH",
+    period: "2026.11 · SKALA 팀 프로젝트",
+    metrics: [
+      { label: "담당", value: "화면 설계 · 풀스택 개발" },
+      { label: "변화 비교 기준", value: "직전 4주 평균" },
+    ],
+    screenshots: [
+      { src: "/projects/sktch/weekly-briefing.png", caption: "주간 브리핑 전체 화면 · 핵심 이슈, 주목할 기업과 변화, 근거 기사", width: 2400, height: 2186 },
+      { src: "/projects/sktch/company-insight.png", caption: "기업 분석 · 리프그리드의 기간별 사건 연표와 근거", width: 2200, height: 1320 },
+    ],
+    links: [
+      { label: "샘플 데이터 데모", href: "https://news-insight.dubeom.com/service" },
+      { label: "Figma 화면 설계", href: "https://www.figma.com/design/RYCECXWZdcxYlBwrKdteJu/SKTCH?node-id=0-1" },
+    ],
+    stack: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "OpenAPI"],
+    description:
+      "같은 소식을 다룬 기사를 기업별 사건으로 묶어 이번 주에 주목할 변화와 근거 기사를 보여주는 서비스",
+    bullets: [
+      "주간 브리핑의 집계·발행 API와 회원 화면을 구현했습니다. 여러 매체의 후속 보도가 기업의 변화로 중복 집계되지 않도록 고유 사건 수를 세고 직전 4주 평균과 비교했습니다. 수집 완료 이력이 부족하면 증가 판정을 보류합니다.",
+      "서버는 주간 수치와 분류를 계산하고 AI는 선정된 사건의 헤드라인과 이슈를 작성합니다. 발행 시 근거 기사와 집계 자료를 대조하고, 지난 발행본에서 당시의 판단 근거를 다시 확인할 수 있도록 저장했습니다.",
+      "Company Intelligence에서 연간 종합 분석과 3·6·12개월 사건 연표가 다른 질문에 답한다는 점을 Figma에 반영했습니다. 분석 기준일을 따로 표시하고 월별 근거를 펼친 상태와 모바일 읽기 순서를 설계한 뒤, 같은 데이터로 구현 화면을 대조했습니다.",
+      "PostgreSQL에 기업별 분석 기준일과 근거를 포함한 결과를 JSONB로 저장하고, Spring Boot 적재·조회 API를 Next.js 상세에 연결했습니다. 오래된 분석이 뒤늦게 도착해도 최신 결과를 유지하도록 저장 규칙을 구현했습니다.",
     ],
   },
 ];
