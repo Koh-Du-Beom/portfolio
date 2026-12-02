@@ -31,7 +31,7 @@ export default function SeoPageShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main>
-        <h1 className="sr-only">고두범 풀스택 개발자 포트폴리오</h1>
+        <h1 className="sr-only">고두범 소프트웨어 엔지니어 포트폴리오</h1>
         {children}
       </main>
       <ContactSection />

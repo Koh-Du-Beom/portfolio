@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site";
 
 export const metadata = createPageMetadata(
   "Skills",
-  "React, TypeScript, Three.js, Spring Boot, Docker와 서버리스 MSA 등 풀스택 개발자 고두범의 기술 역량을 소개합니다.",
+  "React, TypeScript, Spring Boot, PostgreSQL, Docker 및 Claude Code 실무 역량과 SKALA AI·데이터 교육 경험을 소개합니다.",
   "/skills",
 );
 

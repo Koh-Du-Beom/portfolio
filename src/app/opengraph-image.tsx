@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Dubeom Koh - Full-stack Developer Portfolio";
+export const alt = "Ko Du Beom - Software Engineer Portfolio";
 export const size = {
   width: 1200,
   height: 630,
@@ -29,14 +29,14 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", fontSize: 78, fontWeight: 700 }}>
-            DUBEOM KOH
+            KO DU BEOM
           </div>
           <div style={{ display: "flex", fontSize: 36, color: "#a1a1aa" }}>
-            FULL-STACK DEVELOPER PORTFOLIO
+            SOFTWARE ENGINEER PORTFOLIO
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#71717a" }}>
-          React · TypeScript · Next.js · Three.js · Spring Boot
+          React · TypeScript · Next.js · Spring Boot · PostgreSQL
         </div>
       </div>
     ),

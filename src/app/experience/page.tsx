@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/site";
 
 export const metadata = createPageMetadata(
   "Experience",
-  "Tilon과 Koscom 산학 프로젝트부터 DPRE 실무까지 이어지는 고두범의 경력을 소개합니다.",
+  "디프리 소프트웨어 엔지니어 실무, Tilon·Koscom 산학 프로젝트 및 SKALA 교육과 프로젝트를 소개합니다.",
   "/experience",
 );
 

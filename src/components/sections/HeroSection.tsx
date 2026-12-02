@@ -27,7 +27,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          풀스택 개발자
+          Software Engineer
         </motion.p>
         <motion.div
           className="mt-10"

@@ -1,6 +1,6 @@
 export interface Skill {
   name: string;
-  category: "frontend" | "backend" | "infra" | "architecture";
+  category: "frontend" | "backend" | "infra" | "architecture" | "education";
 }
 
 export const skills: Skill[] = [
@@ -14,6 +14,7 @@ export const skills: Skill[] = [
   { name: "Zustand", category: "frontend" },
   { name: "TanStack Query", category: "frontend" },
   { name: "Three.js", category: "frontend" },
+  { name: "WebGL", category: "frontend" },
   { name: "Chart.js", category: "frontend" },
   { name: "Framer Motion", category: "frontend" },
   // Backend
@@ -23,6 +24,7 @@ export const skills: Skill[] = [
   { name: "JPA", category: "backend" },
   { name: "QueryDSL", category: "backend" },
   { name: "MySQL", category: "backend" },
+  { name: "PostgreSQL", category: "backend" },
   { name: "JWT", category: "backend" },
   // Infra
   { name: "Docker", category: "infra" },
@@ -36,11 +38,23 @@ export const skills: Skill[] = [
   { name: "Portainer", category: "infra" },
   { name: "Linux", category: "infra" },
   // Architecture
-  { name: "Microservices Architecture (MSA)", category: "architecture" },
   { name: "Serverless Architecture", category: "architecture" },
   { name: "FSD", category: "architecture" },
+  { name: "Feature-based Architecture", category: "architecture" },
   { name: "REST API 설계", category: "architecture" },
   { name: "Claude Code · Multi-Agent Workflow", category: "architecture" },
+  // SKALA 교육·실습
+  { name: "Python", category: "education" },
+  { name: "SQL", category: "education" },
+  { name: "LangChain", category: "education" },
+  { name: "LangGraph", category: "education" },
+  { name: "FastAPI", category: "education" },
+  { name: "MLflow", category: "education" },
+  { name: "Kubernetes", category: "education" },
+  { name: "Grafana", category: "education" },
+  { name: "Loki", category: "education" },
+  { name: "Tempo", category: "education" },
+  { name: "Microservices Architecture (MSA)", category: "education" },
 ];
 
 export const categoryColors: Record<Skill["category"], string> = {
@@ -48,11 +62,13 @@ export const categoryColors: Record<Skill["category"], string> = {
   backend: "bg-white/5 text-zinc-200 border-white/10",
   infra: "bg-white/5 text-zinc-200 border-white/10",
   architecture: "bg-white/5 text-zinc-200 border-white/10",
+  education: "bg-white/5 text-zinc-200 border-white/10",
 };
 
 export const categoryLabels: Record<Skill["category"], string> = {
   frontend: "Frontend",
   backend: "Backend",
   infra: "Infra / DevOps",
-  architecture: "Architecture",
+  architecture: "Architecture / AI-assisted Development",
+  education: "SKALA · AI / Data & Cloud (실습)",
 };
