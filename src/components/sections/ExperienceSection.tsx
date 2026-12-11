@@ -25,7 +25,7 @@ const experiences = [
   },
   {
     title: "[교육] SK AI Leader Academy",
-    subtitle: "SKALA · AI·데이터 실습 · News Insight Agent 풀스택 개발 · 다국어 상담 서비스 PM",
+    subtitle: "SKALA · 다국어 상담 서비스 PM·로그 모니터링 · News Insight Agent 풀스택 개발",
     period: "2026.07.14 ~ 현재",
   },
 ];
