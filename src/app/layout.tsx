@@ -13,14 +13,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "고두범 | Software Engineer 포트폴리오",
+    default: "고두범 | AI Product Engineer 포트폴리오",
     template: "%s | 고두범 포트폴리오",
   },
   description: SITE_DESCRIPTION,
   keywords: [
     "고두범",
     "소프트웨어 엔지니어",
-    "Software Engineer",
+    "AI Product Engineer",
     "풀스택 개발자",
     "프론트엔드",
     "React",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "고두범 | Software Engineer 포트폴리오",
+    title: "고두범 | AI Product Engineer 포트폴리오",
     description: SITE_DESCRIPTION,
     url: "/",
     siteName: SITE_NAME,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "고두범 | Software Engineer 포트폴리오",
+    title: "고두범 | AI Product Engineer 포트폴리오",
     description: SITE_DESCRIPTION,
   },
   robots: {
@@ -69,7 +69,7 @@ const profileJsonLd = {
     "@type": "Person",
     name: "고두범",
     url: SITE_URL,
-    jobTitle: "Software Engineer",
+    jobTitle: "AI Product Engineer",
     description: SITE_DESCRIPTION,
     sameAs: [
       "https://github.com/Koh-Du-Beom",

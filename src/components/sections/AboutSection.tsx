@@ -12,8 +12,8 @@ const highlights = [
     desc: "비탈면 유지관리 플랫폼 dpre.kr의 프론트엔드를 전담하고 서비스 구축부터 배포·운영까지 담당했습니다. 3D 데이터의 업로드·분석·조회, 이미지 데이터의 실패 복구 및 테스트, 배포 자동화로 현장 사용자가 업무를 안정적으로 이어갈 수 있는 환경을 구축했습니다.",
   },
   {
-    keyword: "제품의 완성을 위해 역할의 경계를 넓혀왔습니다.",
-    desc: "디프리에서 프론트엔드로 시작해 백엔드 API·스토리지·인프라까지 역할을 넓혔고, 협회 업무 시스템에서는 Claude Code를 활용한 개발·검수 환경을 구성했습니다. SKALA에서는 다국어 상담 서비스의 PM·모니터링을 맡고, News Insight Agent에서는 뉴스 시그널과 미팅 이력을 협업 검토로 연결하는 화면과 API를 개발했습니다.",
+    keyword: "SKALA 두 팀 프로젝트에서 AI 서비스의 설계와 연동을 맡았습니다.",
+    desc: "디프리에서 프론트엔드로 시작해 백엔드 API·스토리지·인프라까지 역할을 넓혔고, 협회 업무 시스템에서는 Claude Code를 활용한 개발·검수 환경을 구성했습니다. SKALA 다국어 상담 서비스에서는 PM으로 사용자 시나리오를 설계하고 응답 품질과 속도를 검증했습니다. SKTCH에서는 AI 엔지니어와 협업해 분석 결과와 근거를 확인하는 화면과 API를 개발했습니다.",
   },
 ];
 
@@ -70,7 +70,7 @@ export default function AboutSection() {
         >
           About
         </motion.h2>
-        <p className="mt-2 text-sm font-medium text-zinc-400">Software Engineer · 소프트웨어 엔지니어</p>
+        <p className="mt-2 text-sm font-medium text-zinc-400">AI Product Engineer</p>
         <motion.p
           className="mt-4 text-xl font-semibold leading-relaxed text-blue-400"
           initial={{ opacity: 0, y: 20 }}

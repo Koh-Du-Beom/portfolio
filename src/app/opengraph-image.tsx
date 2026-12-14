@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ko Du Beom - Software Engineer Portfolio";
+export const alt = "Ko Du Beom - AI Product Engineer Portfolio";
 export const size = {
   width: 1200,
   height: 630,
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
             KO DU BEOM
           </div>
           <div style={{ display: "flex", fontSize: 36, color: "#a1a1aa" }}>
-            SOFTWARE ENGINEER PORTFOLIO
+            AI PRODUCT ENGINEER PORTFOLIO
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#71717a" }}>
