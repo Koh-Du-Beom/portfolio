@@ -26,6 +26,10 @@ When the user asks "아래의 채용공고를 참고하여, 이력서를 작성�
 5. Compare the customized version with the source, then verify important experience coverage, skill ordering, job-posting fit, local links/assets, and PDF page clipping.
 6. Treat resume platforms such as Saramin as distribution channels, not target companies. Store platform-specific copy-paste content under `archive/resumes/platforms/<platform>/` and keep company-specific applications under `archive/resumes/companies/<company>/`.
 
+## Application Essays
+
+For 자기소개서, 자소서, 지원동기 and application answers, including individual revisions and chat-only drafts, follow [the essay workflow](archive/resumes/CUSTOMIZATION_RULES.md#essay-workflow) before writing and before delivery.
+
 ## Application Completion
 
 When the user says a company application is complete (e.g. “APR 지원완료”, “제출 완료”, “접수 완료”), treat that as confirmation and authorization to update both `archive/resumes/companies/APPLICATIONS.md` and the Notion application tracker in the same turn, without asking for permission again. Resolve the company and role from the conversation; clarify only if the target application remains ambiguous.
