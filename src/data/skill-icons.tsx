@@ -4,7 +4,7 @@ import {
   SiTypescript,
   SiNextdotjs,
   SiVite,
-  SiMui,
+  SiJquery,
   SiTailwindcss,
   SiReactquery,
   SiThreedotjs,
@@ -21,6 +21,8 @@ import {
   SiKubernetes,
   SiGrafana,
   SiLangchain,
+  SiLanggraph,
+  SiPrometheus,
   SiMlflow,
   SiJsonwebtokens,
   SiDocker,
@@ -31,12 +33,24 @@ import {
   SiPortainer,
   SiLinux,
   SiClaude,
+  SiOpenai,
 } from "react-icons/si";
+import { FiActivity, FiCloud, FiDatabase, FiMonitor, FiServer, FiTerminal } from "react-icons/fi";
+import { FaMasksTheater } from "react-icons/fa6";
 import { GiBearFace } from "react-icons/gi";
 import { HiServer, HiLink } from "react-icons/hi";
 import { FaJava, FaLayerGroup, FaSearch } from "react-icons/fa";
 
 const S = 16;
+
+export const categoryIcons: Record<string, ReactNode> = {
+  Frontend: <FiMonitor />,
+  Backend: <FiServer />,
+  "Cloud & Infra": <FiCloud />,
+  "AI & Data": <FiDatabase />,
+  "QA & Monitoring": <FiActivity />,
+  "AI-assisted Development": <FiTerminal />,
+};
 
 export const skillIcons: Record<string, ReactNode> = {
   // Frontend
@@ -44,11 +58,10 @@ export const skillIcons: Record<string, ReactNode> = {
   TypeScript: <SiTypescript size={S} color="#3178C6" />,
   "Next.js": <SiNextdotjs size={S} color="currentColor" />,
   Vite: <SiVite size={S} color="#646CFF" />,
-  MUI: <SiMui size={S} color="#007FFF" />,
+  jQuery: <SiJquery size={S} color="#318ed0" />,
   "Tailwind CSS": <SiTailwindcss size={S} color="#06B6D4" />,
   Zustand: <GiBearFace size={S} color="#764ABC" />,
   "TanStack Query": <SiReactquery size={S} color="#FF4154" />,
-  "Three.js / Potree": <SiThreedotjs size={S} color="currentColor" />,
   "Three.js": <SiThreedotjs size={S} color="currentColor" />,
   WebGL: <SiWebgl size={S} color="#990000" />,
   "Chart.js": <SiChartdotjs size={S} color="#FF6384" />,
@@ -87,15 +100,19 @@ export const skillIcons: Record<string, ReactNode> = {
   "Feature-based Architecture": <FaLayerGroup size={S} color="#A78BFA" />,
   "REST API \uC124\uACC4": <HiLink size={S} color="#60A5FA" />,
   "Claude Code · Multi-Agent Workflow": <SiClaude size={S} color="#D97757" />,
+  "Claude Code": <SiClaude size={S} color="#D97757" />,
+  Codex: <SiOpenai size={S} />,
   // SKALA 교육·실습
   Python: <SiPython size={S} color="#3776AB" />,
   SQL: <HiServer size={S} color="#4479A1" />,
   LangChain: <SiLangchain size={S} color="currentColor" />,
-  LangGraph: <SiLangchain size={S} color="currentColor" />,
+  LangGraph: <SiLanggraph size={S} />,
   FastAPI: <SiFastapi size={S} color="#009688" />,
   MLflow: <SiMlflow size={S} color="#0194E2" />,
   Kubernetes: <SiKubernetes size={S} color="#326CE5" />,
   Grafana: <SiGrafana size={S} color="#F46800" />,
+  Playwright: <FaMasksTheater size={S} color="#45af51" />,
+  Prometheus: <SiPrometheus size={S} color="#E6522C" />,
   Loki: <SiGrafana size={S} color="#F46800" />,
   Tempo: <SiGrafana size={S} color="#F46800" />,
 };

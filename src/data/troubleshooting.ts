@@ -65,7 +65,7 @@ export const troubleshooting: Record<string, ProjectCase[]> = {
   ],
   onprem: [
     {
-      title: "프록시를 거치면 403",
+      id: "proxy", title: "프록시를 거치면 403",
       problem: "직접 열리던 파일이 nginx를 거치면 MinIO에서 서명 불일치로 거절됐습니다.",
       change: "두 요청의 Host 차이를 찾아 프록시가 전달하는 값을 URL 발급 때 사용한 값에 맞췄습니다.",
       result: "웹 화면과 Python 분석 엔진 양쪽에서 파일 전송을 확인했습니다.",
@@ -111,7 +111,7 @@ export const troubleshooting: Record<string, ProjectCase[]> = {
   ],
   skala: [
     {
-      title: "예산만 바꾸고 싶다면",
+      id: "conditions", title: "예산만 바꾸고 싶다면",
       problem: "상담 중 예산을 낮춰도 앞서 말한 시술, 지역, 언어는 유지돼야 합니다.",
       change: "조건 하나만 바꾸는 시나리오를 설계하고 검색에 실제 반영된 값과 대조했습니다.",
       result: "턱 보톡스·강남·중국어 조건이 유지되고 예산만 20만 원으로 바뀌는 것을 확인했습니다.",
@@ -124,10 +124,17 @@ export const troubleshooting: Record<string, ProjectCase[]> = {
       result: "팀이 개선한 전후의 응답 완료 시간 중앙값을 비교했습니다.",
       visual: "compare", before: "요청 접수", after: "답변 완료",
     },
+    {
+      id: "evaluation", title: "상담 답변을 어떻게 비교할까",
+      problem: "같은 질문에도 답변이 달라져 한 번의 응답만으로는 변경 전후를 비교하기 어려웠습니다.",
+      change: "질문 20개를 변경 전후에 각각 세 번씩 보내고, Codex로 답변을 하나씩 평가했습니다.",
+      result: "답변 120건의 판정과 근거를 정리해 같은 질문에 대한 결과를 회차별로 비교할 수 있게 했습니다.",
+      visual: "compare", before: "질문 20개", after: "답변 120건",
+    },
   ],
   capstone: [
     {
-      title: "종목 목록이 무거워진 이유",
+      id: "virtual-list", title: "종목 목록이 무거워진 이유",
       problem: "약 2,400개 종목의 기술지표를 한꺼번에 그리면 목록을 탐색할 때 부담이 커집니다.",
       change: "react-window를 적용해 화면에 보이는 행만 렌더링했습니다.",
       result: "종목 목록을 한 화면에서 스크롤하며 살펴볼 수 있습니다.",
@@ -136,7 +143,7 @@ export const troubleshooting: Record<string, ProjectCase[]> = {
   ],
   "capstone-4k-video": [
     {
-      title: "입장 후에야 알게 된 음소거",
+      id: "microphone", title: "입장 후에야 알게 된 음소거",
       problem: "회의에 참여한 뒤에 카메라나 마이크 문제를 발견하곤 했습니다.",
       change: "입장 화면에 카메라 확인과 Web Audio API 기반 마이크 점검을 넣었습니다.",
       result: "회의를 시작하기 전에 장치 입력을 확인할 수 있습니다.",

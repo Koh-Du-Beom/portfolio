@@ -21,7 +21,7 @@ export default function ProjectsSection() {
             const entry = presentations[project.id];
             return (
               <li key={project.id}>
-                <button data-active={active === i}
+                <button data-active={active === i} aria-describedby={active === i ? "project-preview" : undefined}
                   onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
                   onClick={() => openProject(project.id)} aria-haspopup="dialog">
                   <strong><small>{project.organization}</small>{entry.topic}</strong>
@@ -36,8 +36,9 @@ export default function ProjectsSection() {
             <ProjectArt project={selected} />
           </div>
           <button onClick={() => openProject(selected.id)} aria-haspopup="dialog"
-            aria-label={selected.title + " 프로젝트 보기"}>
-            <span>{selected.role}</span> <FiArrowUpRight aria-hidden />
+            aria-label={selected.title + " 프로젝트 보기"} aria-describedby="project-preview">
+            <span id="project-preview"><small>{selected.role}</small>{selected.summary}</span>
+            <FiArrowUpRight aria-hidden />
           </button>
         </div>
       </div>

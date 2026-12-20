@@ -15,7 +15,7 @@ function mapPins(root: HTMLElement) {
   });
 }
 
-export function renderStage(canvas: HTMLCanvasElement, state: StageState) {
+export function renderStage(canvas: HTMLCanvasElement, state: StageState, onReady: () => void) {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
   if (!context) return;
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
@@ -34,39 +34,42 @@ export function renderStage(canvas: HTMLCanvasElement, state: StageState) {
   const drift = new THREE.Vector2();
   const location = new THREE.Vector3();
   let elapsed = 0, last = 0, ticket = 0, ratio = 1, light = 0;
+  let firstFrame = true, reveal = 0;
   let covered = false, offscreen = false, skipClick = false;
-  let longitude = 0, pitch = latitude(0), target = 0, velocity = 0;
+  let longitude = 0, pitch = 0, tilt = 0, target = 0, velocity = 0;
   let active = 0;
   let focus: StageState["focus"];
   let drag: { x: number; y: number; moved: number; time: number } | null = null;
 
   function project() {
     const width = canvas.clientWidth, height = canvas.clientHeight;
-    pins.forEach(({ button, point }, i) => {
+    const left = portrait.matches ? 156 : Math.min(width - 156, width * .42 + 156);
+    pins.forEach(({ button, point }) => {
       location.copy(point).applyMatrix4(surface.matrixWorld);
       const facing = (location.z - group.position.z) / group.scale.x;
-      const visible = facing > .25;
-      button.hidden = !visible;
+      const visible = facing > .22;
+      button.toggleAttribute("hidden", !visible);
       if (!visible) return;
       location.project(camera);
       const x = (location.x + 1) * .5 * width;
       const y = (1 - location.y) * .5 * height;
-      button.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
-      button.style.opacity = String(smoothstep(facing, .25, .49));
-      button.dataset.side = x > width - 310 ? "left" : "right";
-      button.dataset.near = String(i !== active && width > 900 && facing > .43);
-      button.style.setProperty("--shift", Math.max(0, 152 - x) + Math.min(0, width - 152 - x) + "px");
+      button.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+      button.style.opacity = String(smoothstep(facing, .22, .5));
+      button.style.setProperty("--depth", String(.7 + .3 * facing));
+      button.style.setProperty("--shift", (clamp(x, left, width - 156) - x) + "px");
+      button.toggleAttribute("data-below", y < height * .5);
+      button.toggleAttribute("inert", facing < .36);
     });
   }
 
   function draw(now: number) {
     ticket = 0;
-    if (document.hidden || covered || offscreen) return;
+    if (!firstFrame && (document.hidden || covered || offscreen)) return;
     const dt = last ? Math.min((now - last) / 1000, .09) : 0;
     last = now;
     const reduced = motion.matches;
     const play = !reduced && !state.paused;
-    const aiming = root.matches(":has([data-pin]:hover, [data-pin]:focus-visible)");
+    const aiming = root.matches(":has([data-pin]:is(:hover,:focus-visible,[data-preview=true]))");
     if (play) elapsed += dt;
     const ease = reduced ? 1 : 1 - Math.exp(-7.4 * dt);
     if (focus !== state.focus) {
@@ -74,47 +77,50 @@ export function renderStage(canvas: HTMLCanvasElement, state: StageState) {
       if (focus !== undefined) {
         const turn = Math.PI * 2;
         target = focus.index * step + round((longitude - focus.index * step) / turn) * turn;
+        tilt = latitude(focus.index);
       }
     }
     if (!drag) {
       if (play) {
-        if (!aiming && elapsed > 1.8) longitude += dt * .126;
+        if (!aiming) longitude += dt * .126;
         target = longitude;
+        tilt = 0;
       } else {
         longitude += (target - longitude) * ease;
       }
+      pitch += (tilt - pitch) * ease;
     }
     const nearest = wrap(round(longitude / step));
     if (nearest !== active) {
       active = nearest;
-      if (play || drag || abs(longitude - target) < step * .5) state.onSelect?.(active);
+      if (play || drag || abs(longitude - target) < step * .5) state.onSelect(active);
     }
-    const tilt = latitude(active) * (play ? .42 : 1);
-    if (!drag) pitch += (tilt - pitch) * ease;
     drift.lerp(pointer, reduced || aiming ? 0 : 1 - Math.exp(-5 * dt));
-    const intro = !play || drag ? 0 : .64 * (1 - smoothstep(elapsed, 0, 1.7)) ** 2;
+    root.toggleAttribute("data-turning", !drag && abs(target - longitude) + abs(tilt - pitch) > .025);
 
     const sky = stars.material.uniforms;
     sky.time.value = elapsed;
     sky.light.value = light;
     sky.ratio.value = ratio;
     stars.rotation.set(drift.y * .038, elapsed * .018 + drift.x * .055 - longitude * .24, longitude * .05);
-    stars.position.z = Math.min(1.8, abs(target - longitude));
     model.animate(elapsed, light, ratio);
-    const zoom = Math.min(1, abs(target - longitude));
-    const scale = Math.min(1.02, camera.aspect * (portrait.matches ? 1.23 : .76));
-    group.scale.setScalar(scale * (1 - .06 * zoom));
-    surface.rotation.set(pitch + drift.y * .16, -longitude + drift.x * .2 - intro, .04 * drift.x);
-    group.position.set(drift.x * .04, -drift.y * .04, intro * .6);
+    group.scale.setScalar(Math.min(1.02, camera.aspect * (portrait.matches ? 1.23 : .76)));
+    surface.rotation.set(pitch + drift.y * .16, -longitude + drift.x * .2, .04 * drift.x);
+    group.position.set(drift.x * .04, -drift.y * .04, 0);
     renderer.render(scene, camera);
     project();
+    // Reveal only after the browser has had a chance to composite the first render.
+    if (firstFrame) {
+      firstFrame = false;
+      reveal = requestAnimationFrame(onReady);
+    }
     if (play ||
       (!drag && (abs(target - longitude) + abs(tilt - pitch) > .0008)) ||
       (!reduced && !aiming && drift.distanceTo(pointer) > .001)) update();
   }
 
   function update() {
-    if (!ticket && !covered && !offscreen && !document.hidden) ticket = requestAnimationFrame(draw);
+    if (!ticket && (firstFrame || (!covered && !offscreen && !document.hidden))) ticket = requestAnimationFrame(draw);
   }
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas;
@@ -132,24 +138,28 @@ export function renderStage(canvas: HTMLCanvasElement, state: StageState) {
   }
   function down(e: PointerEvent) {
     if (!e.isPrimary || e.button !== 0) return;
-    (e.target as Element).setPointerCapture(e.pointerId);
+    ((e.target as Element).closest("[data-pin]") ?? root).setPointerCapture(e.pointerId);
     drag = { x: e.clientX, y: e.clientY, moved: 0, time: e.timeStamp };
     velocity = 0;
     skipClick = false;
-    target = longitude;
   }
   function move(e: PointerEvent) {
     if (!e.isPrimary || covered || offscreen) return;
     if (e.pointerType === "mouse") pointer.set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
     if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      const moved = drag.moved + Math.hypot(dx, dy);
+      if (moved < 5) return;
+      if (!root.hasAttribute("data-dragging")) {
+        root.toggleAttribute("data-dragging", true);
+        state.onPause();
+      }
       const amount = 4.4 / Math.min(innerHeight, innerWidth);
       longitude -= dx * amount;
       target = longitude;
-      pitch = clamp(pitch + dy * amount, -.99, .99);
+      tilt = pitch = clamp(pitch + dy * amount, -.55, .55);
       velocity = clamp(-dx * amount * 1000 / Math.max(12, e.timeStamp - drag.time), -6, 6);
-      drag = { x: e.clientX, y: e.clientY, moved: drag.moved + Math.hypot(dx, dy), time: e.timeStamp };
-      if (drag.moved >= 5 && !state.paused) state.onPause?.();
+      drag = { x: e.clientX, y: e.clientY, moved, time: e.timeStamp };
     }
     update();
   }
@@ -157,7 +167,8 @@ export function renderStage(canvas: HTMLCanvasElement, state: StageState) {
     if (!drag || !e.isPrimary) return;
     skipClick = drag.moved >= 5;
     const coast = motion.matches || e.timeStamp - drag.time > 95 || !skipClick ? 0 : velocity * .14;
-    target = round((longitude + coast) / step) * step;
+    if (skipClick) target = longitude + coast;
+    root.removeAttribute("data-dragging");
     drag = null;
     update();
   }
@@ -189,6 +200,14 @@ export function renderStage(canvas: HTMLCanvasElement, state: StageState) {
     update,
     dispose() {
       cancelAnimationFrame(ticket);
+      cancelAnimationFrame(reveal);
+      root.removeAttribute("data-dragging");
+      root.removeAttribute("data-turning");
+      pins.forEach(({ button }) => {
+        button.hidden = false;
+        button.inert = false;
+        button.removeAttribute("style");
+      });
       observer.disconnect();
       visibility.disconnect();
       bounds.disconnect();

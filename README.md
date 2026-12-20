@@ -4,7 +4,6 @@
 
 - 배포 주소: [dubeom.com](https://dubeom.com)
 - GitHub: [Koh-Du-Beom](https://github.com/Koh-Du-Beom)
-- 노션 소개·연락 안내: [dubeom.com/notion](https://dubeom.com/notion)
 
 ## 주요 구성
 
@@ -13,11 +12,9 @@
 - 프로젝트별 담당 업무, 기술 스택, 성과 및 기여도
 - 데스크톱과 모바일에 대응하는 반응형 인터페이스
 - 검색 엔진을 위한 Metadata, Sitemap, Robots 설정
-- Contact의 GitHub·Instagram·Notion 링크와 방문자용 노션 소개 화면
+- [Profile](https://dubeom.com/about)의 이메일·GitHub·LinkedIn 연락처
 
 ## 노션과 지원 자료
-
-Contact의 `Notion` 버튼은 공개 소개·연락 화면 `/notion`을 연다. 이 화면의 `개인 노션 열기`로 개인 대시보드에 접근하며, 실제 기록은 권한이 있는 노션 계정으로만 볼 수 있다.
 
 이 저장소는 사이트 코드와 공개 안내를 관리한다. 이력서·지원 현황·채용 후보·노션 관리 문서는 비공개 `portfolio-applications` 저장소에서 관리하고, `archive/` 서브모듈로 연결한다. 사이트 빌드는 `archive/`에 의존하지 않으며 `.vercelignore`로 배포 업로드에서 제외한다.
 

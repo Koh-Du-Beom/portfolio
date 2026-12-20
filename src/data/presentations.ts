@@ -26,7 +26,7 @@ export const presentations: Record<string, Presentation> = {
     note: "저장한 측정값과 사진을 양식에 맞춰 PDF로 출력합니다.",
   },
   "korea-slope": {
-    name: "한국급경사지안전협회", topic: "전자결재·예산 관리", color: "#61f0d4",
+    name: "한국급경사지안전협회", topic: "협회 업무시스템", color: "#61f0d4",
     headline: "품의와 결의에 같은 금액이 적혀도 지출은 한 번만 잡혀야 합니다.",
     process: "집행액 반영 기준",
     steps: [

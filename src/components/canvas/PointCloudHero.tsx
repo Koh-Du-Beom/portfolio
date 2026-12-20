@@ -1,20 +1,22 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import styles from "../home/Portfolio.module.css";
 
+export type SceneStatus = "loading" | "ready" | "fallback";
+
 export interface StageState {
-  paused?: boolean;
+  paused: boolean;
   focus?: { index: number };
-  onSelect?: (index: number) => void;
-  onPause?: () => void;
+  onSelect: (index: number) => void;
+  onPause: () => void;
+  onStatus: (status: SceneStatus) => void;
 }
 
-export default function PointCloudHero({ children, ...props }: StageState & { children?: ReactNode }) {
+export default function PointCloudHero({ children, ...props }: StageState & { children: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const state = useRef({ ...props });
   const renderer = useRef<ReturnType<typeof import("../home/renderStage").renderStage>>(null);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     Object.assign(state.current, props);
@@ -24,27 +26,38 @@ export default function PointCloudHero({ children, ...props }: StageState & { ch
   useEffect(() => {
     let disposed = false;
     const element = canvas.current!;
-    function lost(event: Event) {
-      event.preventDefault();
+    function fallback() {
+      window.clearTimeout(timeout);
       renderer.current?.dispose();
       renderer.current = null;
-      setReady(false);
+      state.current.onStatus("fallback");
+    }
+    function lost(event: Event) {
+      event.preventDefault();
+      fallback();
     }
     async function start() {
       try {
         const { renderStage } = await import("../home/renderStage");
         if (disposed) return;
-        renderer.current = renderStage(element, state.current);
-        if (renderer.current) setReady(true);
+        renderer.current = renderStage(element, state.current, () => {
+          window.clearTimeout(timeout);
+          state.current.onStatus("ready");
+        });
+        if (!renderer.current) fallback();
       } catch (error) {
         console.warn("Unable to start 3D scene", error);
+        if (!disposed) fallback();
       }
     }
+    // Neither a stalled chunk nor an incomplete first frame should block navigation.
+    const timeout = window.setTimeout(fallback, 3500);
     element.addEventListener("webglcontextlost", lost);
     element.addEventListener("webglcontextrestored", start);
     start();
     return () => {
       disposed = true;
+      window.clearTimeout(timeout);
       element.removeEventListener("webglcontextlost", lost);
       element.removeEventListener("webglcontextrestored", start);
       renderer.current?.dispose();
@@ -52,8 +65,7 @@ export default function PointCloudHero({ children, ...props }: StageState & { ch
   }, []);
 
   return (
-    <div className={styles.scene} data-ready={ready}>
-      {!ready && <div className={styles.poster} />}
+    <div className={styles.scene}>
       <canvas aria-hidden ref={canvas} />
       {children}
     </div>

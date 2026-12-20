@@ -4,13 +4,15 @@ import { type CSSProperties, useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { motion, useReducedMotion } from "framer-motion";
 import { presentations } from "@/data/presentations";
-import { skillIcons } from "@/data/skill-icons";
+import { categoryIcons, skillIcons } from "@/data/skill-icons";
 import type { Example } from "@/data/skills";
+import ProjectLogo from "@/components/home/ProjectLogo";
 import { openProject } from "@/components/ui/ProjectViewer";
 import styles from "./Explorer.module.css";
 
 export interface Entry {
   name: string;
+  shortName?: string;
   title: string;
   text: string;
   tools?: string[];
@@ -27,23 +29,36 @@ export default function Explorer({ heading, entries }: { heading: string; entrie
       <div>
         <h1>{heading}</h1>
         <nav className={styles.options} aria-label={heading + " 선택"}>
-          {entries.map(({ name }, index) => (
+          {entries.map(({ name, shortName }, index) => (
             <button key={name} aria-pressed={active === index} aria-controls="selection"
               onClick={() => setActive(index)}
               onKeyDown={e => {
                 if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
                 e.preventDefault();
-                const next = (index + (["ArrowUp", "ArrowLeft"].includes(e.key) ? -1 : 1) + entries.length) % entries.length;
+                const nav = e.currentTarget.parentElement!;
+                const columns = getComputedStyle(nav).gridTemplateColumns.split(" ").length;
+                const step = columns < entries.length && ["ArrowUp", "ArrowDown"].includes(e.key) ? columns : 1;
+                const next = (index + (["ArrowUp", "ArrowLeft"].includes(e.key) ? -step : step) + entries.length) % entries.length;
                 setActive(next);
-                e.currentTarget.parentElement?.querySelectorAll("button")[next].focus();
+                nav.querySelectorAll("button")[next].focus();
               }}>
-              {name}
-              {active === index && <motion.i layoutId="current-section" transition={{ duration: reduced ? 0 : .31 }} />}
+              {categoryIcons[name]}
+              {shortName ? (
+                <>
+                  <span className={styles.fullName}>{name}</span>
+                  <span className={styles.shortName}>{shortName}</span>
+                </>
+              ) : name}
+              {active === index && <motion.i aria-hidden layoutId={reduced ? undefined : "current-section"} transition={{ duration: .28 }} />}
             </button>
           ))}
         </nav>
       </div>
-      <div id="selection" className={styles.selection} aria-live="polite">
+      <motion.div id="selection" className={styles.selection} aria-live="polite"
+        onPanEnd={(event, { offset: { x, y } }) => {
+          if (event.pointerType !== "touch" || Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+          setActive(current => (current - Math.sign(x) + entries.length) % entries.length);
+        }}>
         <div key={entry.name} className={styles.details}>
           <span>{entry.name}</span>
           <h2>{entry.title}</h2>
@@ -56,15 +71,17 @@ export default function Explorer({ heading, entries }: { heading: string; entrie
             </ul>
           )}
           <div className={styles.examples}>
-            {entry.examples.map(({ title, project, caseId }) => (
-              <button key={title} onClick={() => openProject(project, caseId)} aria-haspopup="dialog">
-                <span>{caseId ? presentations[project].name : presentations[project].topic}</span>
+            {entry.examples.map(({ title, project, caseId }, i) => (
+              <button key={title} onClick={() => openProject(project, caseId)} aria-haspopup="dialog"
+                style={{ animationDelay: 80 + i * 55 + "ms" }}>
+                <ProjectLogo id={project} />
+                <small>{presentations[project].name}</small>
                 <strong>{title}</strong><FiArrowUpRight aria-hidden />
               </button>
             ))}
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

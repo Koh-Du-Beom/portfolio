@@ -3,6 +3,7 @@ export interface Project {
   organization: string;
   role: string;
   title: string;
+  summary: string;
   period: string;
   stack: string[];
   description: string;
@@ -19,9 +20,10 @@ export const projects: Project[] = [
     organization: "디프리",
     role: "프론트엔드 전담 · 백엔드 API 공동 개발 · 인프라",
     title: "비탈면 유지관리 플랫폼 · dpre.kr",
+    summary: "현장 조사자가 비탈면을 3D로 측정·분석하고 법정 조사 보고서를 작성하는 플랫폼",
     period: "2024.12 – 2026.06",
     stack: [
-      "React", "TypeScript", "Three.js", "Potree", "Spring Boot", "JPA", "QueryDSL", "MySQL",
+      "React", "TypeScript", "Three.js", "jQuery", "Spring Boot", "JPA", "QueryDSL", "MySQL",
       "Cloudflare R2", "Workers", "NCP", "GitHub Actions", "Docker Compose", "nginx",
     ],
     description:
@@ -59,6 +61,7 @@ export const projects: Project[] = [
     organization: "디프리",
     role: "망 분리 · 접근 통제 · 현장시험 대응",
     title: "규제샌드박스 폐쇄망 실증",
+    summary: "급경사지 촬영 자료의 저장망, AI 분석망, 결과 조회망을 분리한 스마트 실증 사업",
     period: "2025.09 – 2026.06",
     stack: [
       "Docker",
@@ -85,13 +88,13 @@ export const projects: Project[] = [
     id: "korea-slope",
     organization: "디프리",
     role: "전자결재·예산 화면 개발 · 정책 공동 설계",
-    title: "한국급경사지안전협회 업무 시스템",
+    title: "한국급경사지안전협회 업무시스템",
+    summary: "한국급경사지안전협회의 전자결재 문서와 사업별 예산 집행을 연결하는 내부 시스템",
     period: "2026.01 – 2026.06",
     stack: [
       "React",
       "TypeScript",
       "Feature-Sliced Design",
-      "MUI",
       "TanStack Query",
       "jsPDF",
       "Claude Code",
@@ -124,6 +127,7 @@ export const projects: Project[] = [
     organization: "SK AI Leader Academy",
     role: "5인 팀 · 회원·관리자 화면 및 API 개발",
     title: "SKTCH · News Insight Agent",
+    summary: "스타트업의 최근 뉴스와 과거 미팅 기록을 대조해 협업 기회를 찾는 AI 뉴스 분석 서비스",
     period: "2026.11 – 2026.12",
     metrics: [
       { label: "Frontend · 작성·수정·리뷰한 병합 PR", value: "86.1% (68/79)" },
@@ -161,8 +165,9 @@ export const projects: Project[] = [
     organization: "SK AI Leader Academy",
     role: "6인 팀 PM · 서비스 설계와 통합 검증",
     title: "SKALA · 피부과·성형외과 다국어 상담 서비스",
+    summary: "외국인의 피부과·성형외과 상담과 예약, 시술 전후 안내를 돕는 다국어 서비스",
     period: "2026.10",
-    stack: ["AI Agent 검증", "API 연동", "Loki", "Alloy", "Prometheus", "Grafana"],
+    stack: ["AI Agent 검증", "API 연동", "Codex", "Loki", "Alloy", "Prometheus", "Grafana"],
     description:
       "SK AI Leader Academy 교육 프로젝트 · 외국인 고객 대상 · PM · 서비스 설계 및 AI Agent 검증",
     screenshots: [
@@ -187,6 +192,7 @@ export const projects: Project[] = [
     organization: "전북대학교 · 코스콤",
     role: "산학실전캡스톤 · 화면과 API 개발",
     title: "코스콤 연계 데이터 기반 주식투자 포트폴리오",
+    summary: "약 2,400개 종목의 기술지표를 비교하고 투자 전략을 백테스트하는 주식 분석 도구",
     period: "2024.09 – 2024.12",
     stack: [
       "Next.js 14",
@@ -217,6 +223,7 @@ export const projects: Project[] = [
     organization: "전북대학교 · 틸론",
     role: "산학실전캡스톤 · 화상회의 화면 개발",
     title: "틸론 산학 WebRTC 프로젝트",
+    summary: "다자간 영상 통화와 화면 공유, 실시간 채팅을 지원하는 웹 화상회의 서비스",
     period: "2024.03 – 2024.06",
     stack: [
       "React 18",

@@ -71,10 +71,7 @@ const profileJsonLd = {
     url: SITE_URL,
     jobTitle: "Software Engineer",
     description: SITE_DESCRIPTION,
-    sameAs: [
-      "https://github.com/Koh-Du-Beom",
-      "https://www.instagram.com/dubeom/",
-    ],
+    sameAs: ["https://github.com/Koh-Du-Beom"],
     knowsAbout: [
       "React",
       "TypeScript",
