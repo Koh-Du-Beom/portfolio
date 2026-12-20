@@ -1,0 +1,100 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse 64% 78% at 83% 44%,#13264699,transparent),#060810;
+}
+.page main {
+  width: min(88vw,1320px);
+  margin: auto;
+  padding-block: clamp(36px,7dvh,110px) 64px;
+  animation: reveal .64s cubic-bezier(.19,.75,.22,1) both;
+}
+.page main h1 { letter-spacing: -.05em; font-weight: 700; font-size: clamp(32px,3.55vw,66px); line-height: 1.2; }
+.explorer { display: grid; grid-template-columns: 33% 60%; align-items: start; gap: 7%; --accent: var(--color); }
+.options { display: grid; margin-top: clamp(25px,5dvh,72px); }
+.options button {
+  text-align: left;
+  position: relative;
+  min-height: 68px;
+  padding: 1.9dvh 0 1.9dvh 26px;
+  cursor: pointer;
+  font-size: clamp(17px,1.52vw,27px);
+  letter-spacing: -.033em;
+  color: var(--color-zinc-400);
+  transition: color .32s,padding-left .32s;
+}
+.options button::before,.options i { content: ""; width: 1px; background: #8395ac42; position: absolute; left: 0; top: 0; height: 100%; }
+.options i { width: 3px; background: var(--accent); box-shadow: 0 0 19px var(--accent); }
+.options button[aria-pressed=true] { font-weight: 700; color: var(--accent); padding-left: 35px; }
+.options button:hover { color: var(--color-zinc-100); }
+.selection { position: relative; isolation: isolate; padding: 4.6dvh 0; }
+.selection::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -50px -4vw;
+  background: var(--color);
+  opacity: .12;
+  mask-image: radial-gradient(ellipse at 58% 48%,black,transparent 69%);
+  transition: background-color .6s;
+}
+.details { animation: reveal .5s both; }
+.details > span { font-size: clamp(13px,1.05vw,17px); color: var(--accent); letter-spacing: -.01em; }
+.details h2 { margin: 15px 0; font-size: clamp(28px,2.8vw,56px); letter-spacing: -.05em; line-height: 1.22; font-weight: 700; }
+.details p { max-width: 39em; line-height: 1.78; color: var(--color-zinc-300); font-size: clamp(16px,1.21vw,24px); letter-spacing: -.026em; }
+.tools { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
+.tools li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid #859bc746;
+  border-radius: 6px;
+  padding: 7px 11px;
+  background: #719aea0d;
+  font-size: clamp(14px,1.05vw,18px);
+  letter-spacing: -.018em;
+  animation: reveal .47s both;
+}
+.examples { margin-top: 5dvh; border-top: 1px solid #8495b454; }
+.examples button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  padding-block: clamp(16px,2.65dvh,34px);
+  border-bottom: 1px solid #8495b454;
+  text-align: left;
+  letter-spacing: -.024em;
+  animation: reveal .6s .08s both;
+}
+.examples button:nth-child(2) { animation-delay: .15s; }
+.examples button:nth-child(3) { animation-delay: .22s; }
+.examples span { font-size: clamp(13px,.98vw,17px); color: var(--accent); }
+.examples strong { font-size: clamp(17px,1.43vw,26px); }
+.examples button svg { grid-area: 1/2/3; font-size: 22px; transition: transform .28s; }
+.examples button:hover strong { color: var(--accent); }
+.examples button:hover svg { transform: translate(4px,-4px); }
+@keyframes reveal { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+:global(html[data-theme=light]) .page { background: radial-gradient(ellipse at 83% 35%,#ebf2ff,transparent 75%),#fafafa; }
+:global(html[data-theme=light]) .explorer { --accent: #165aa9; }
+@media (max-width: 840px) {
+  .page main { padding-top: 30px; }
+  .explorer { display: block; }
+  .options { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .options button,.options button[aria-pressed=true] { padding: 8px 0; font-size: clamp(14px,3.65vw,19px); min-height: 40px; }
+  .options button::before,.options i { left: 0; width: 100%; bottom: 0; top: auto; height: 1px; }
+  .options i { height: 2px; }
+  .selection { padding: 35px 0 0; }
+  .selection::before { inset-block: 20px 0; opacity: .065; }
+  .tools { gap: 6px; }
+  .tools li { font-size: 13px; padding: 5px 8px; }
+  .details h2 { font-size: 26px; }
+  .details p { font-size: 15px; }
+  .examples { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page main, .page main * { animation: none !important; transition: none !important; }
+}

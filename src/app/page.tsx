@@ -1,5 +1,5 @@
-import TetrahedronPage from "@/components/TetrahedronPage";
+import Portfolio from "@/components/home/Portfolio";
 
 export default function Home() {
-  return <TetrahedronPage />;
+  return <Portfolio />;
 }

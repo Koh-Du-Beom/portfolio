@@ -1,0 +1,45 @@
+.index { margin: auto; padding: 0 0 10dvh; }
+.index h1 { font-size: clamp(24px,3vw,52px); letter-spacing: -.06em; font-weight: 700; margin-bottom: 4dvh; }
+.catalog { display: grid; grid-template-columns: 43% 50%; gap: 7%; align-items: start; }
+.catalog button { cursor: pointer; }
+.catalog ul { border-top: 1px solid var(--color-zinc-800); }
+.catalog li button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(12px,1.9dvh,23px);
+  border-bottom: 1px solid var(--color-zinc-800);
+  text-align: left;
+  gap: min(2vw,36px);
+  transition: color .3s;
+}
+.catalog li svg { margin-left: auto; font-size: 22px; transition: transform .3s; }
+.catalog strong { letter-spacing: -.04em; font-size: clamp(18px,1.62vw,28px); line-height: 1.3; }
+.catalog small { display: block; color: var(--color-zinc-400); font-size: 14px; font-weight: 400; margin-bottom: 5px; letter-spacing: -.02em; }
+.catalog button[data-active=true] { color: var(--color-blue-400); }
+.catalog button[data-active=true] svg { transform: rotate(45deg); }
+.preview {
+  isolation: isolate;
+  position: sticky;
+  top: max(100px, 22dvh);
+  background: #060a12;
+  overflow: hidden;
+  color: #f7fbff;
+  aspect-ratio: 1.07;
+}
+.preview::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center,var(--tint),transparent 74%); opacity: .21; }
+.visual { position: absolute; top: 13%; left: 5%; width: 90%; animation: turn .62s cubic-bezier(.16,.8,.25,1); }
+.preview button { display: flex; position: absolute; inset: 0; align-items: end; justify-content: space-between; padding: 5%; font-size: clamp(13px,1.1vw,19px); line-height: 1.3; }
+.preview button:hover { color: var(--tint); }
+:global(body):has(dialog[open]) .preview * { animation-play-state: paused; }
+@keyframes turn { from { transform: scale(.75) translateY(15%) rotate(-14deg); opacity: 0; } }
+@media (max-width: 760px) {
+  .index h1 { margin-bottom: 20px; }
+  .catalog { display: flex; flex-direction: column-reverse; align-items: stretch; }
+  .preview { top: 0; z-index: 1; height: min(250px,29dvh); aspect-ratio: auto; }
+  .visual { left: 50%; top: 6%; width: min(76vw,32dvh); translate: -50% 0; }
+  .preview button { padding: 12px; font-size: 13px; }
+  .catalog li button { padding-block: 15px; gap: 16px; scroll-margin-top: calc(29dvh + 110px); }
+}
+@media (max-height: 540px) { .preview { display: none; } .catalog { display: block; } }
+@media (prefers-reduced-motion: reduce) { .visual { animation: none; } }

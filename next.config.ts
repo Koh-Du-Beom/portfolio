@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The default badge covers the point/line controls on small screens.
+  devIndicators: false,
 };
 
 export default nextConfig;

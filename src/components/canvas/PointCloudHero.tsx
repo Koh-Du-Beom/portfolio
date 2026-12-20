@@ -1,63 +1,61 @@
 "use client";
 
-import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial } from "@react-three/drei";
-import * as THREE from "three";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import styles from "../home/Portfolio.module.css";
 
-function ParticleField({ count }: { count: number }) {
-  const ref = useRef<THREE.Points>(null);
-
-  const positions = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 2 + Math.random() * 1.5;
-      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      pos[i * 3 + 2] = r * Math.cos(phi);
-    }
-    return pos;
-  }, [count]);
-
-  useFrame((state) => {
-    if (!ref.current) return;
-    ref.current.rotation.y = state.clock.elapsedTime * 0.05;
-    ref.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.03) * 0.1;
-  });
-
-  return (
-    <Points ref={ref} positions={positions} stride={3} frustumCulled={false}>
-      <PointMaterial
-        transparent
-        color="#60a5fa"
-        size={0.015}
-        sizeAttenuation
-        depthWrite={false}
-        opacity={0.8}
-      />
-    </Points>
-  );
+export interface StageState {
+  paused?: boolean;
+  focus?: { index: number };
+  onSelect?: (index: number) => void;
+  onPause?: () => void;
 }
 
-export default function PointCloudHero() {
-  const [isMobile, setIsMobile] = useState(false);
+export default function PointCloudHero({ children, ...props }: StageState & { children?: ReactNode }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const state = useRef({ ...props });
+  const renderer = useRef<ReturnType<typeof import("../home/renderStage").renderStage>>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
+    Object.assign(state.current, props);
+    renderer.current?.update();
+  }, [props]);
+
+  useEffect(() => {
+    let disposed = false;
+    const element = canvas.current!;
+    function lost(event: Event) {
+      event.preventDefault();
+      renderer.current?.dispose();
+      renderer.current = null;
+      setReady(false);
+    }
+    async function start() {
+      try {
+        const { renderStage } = await import("../home/renderStage");
+        if (disposed) return;
+        renderer.current = renderStage(element, state.current);
+        if (renderer.current) setReady(true);
+      } catch (error) {
+        console.warn("Unable to start 3D scene", error);
+      }
+    }
+    element.addEventListener("webglcontextlost", lost);
+    element.addEventListener("webglcontextrestored", start);
+    start();
+    return () => {
+      disposed = true;
+      element.removeEventListener("webglcontextlost", lost);
+      element.removeEventListener("webglcontextrestored", start);
+      renderer.current?.dispose();
+    };
   }, []);
 
   return (
-    <div className="absolute inset-0 -z-10">
-      <Canvas
-        camera={{ position: [0, 0, 5], fov: 60 }}
-        dpr={isMobile ? [1, 1] : [1, 1.5]}
-        gl={{ antialias: false, powerPreference: "high-performance" }}
-      >
-        <ambientLight intensity={0.5} />
-        <ParticleField count={isMobile ? 600 : 3000} />
-      </Canvas>
+    <div className={styles.scene} data-ready={ready}>
+      {!ready && <div className={styles.poster} />}
+      <canvas aria-hidden ref={canvas} />
+      {children}
     </div>
   );
 }

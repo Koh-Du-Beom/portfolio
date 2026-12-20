@@ -5,7 +5,7 @@ export const SITE_URL = "https://dubeom.com";
 export const SITE_NAME = "고두범 포트폴리오";
 
 export const SITE_DESCRIPTION =
-  "프론트엔드에서 백엔드·인프라·AI 기반 서비스 개발까지 역할을 확장해 온 AI Product Engineer 고두범의 포트폴리오입니다. 3D·GIS 플랫폼, 업무 시스템 및 News Insight Agent 프로젝트를 소개합니다.";
+  "Software Engineer 고두범의 포트폴리오입니다. 3D·GIS 플랫폼, 기업 뉴스 분석 서비스, 전자결재 시스템 등 직접 개발한 프로젝트를 인터랙티브 프레젠테이션으로 소개합니다.";
 
 export function createPageMetadata(
   title: string,

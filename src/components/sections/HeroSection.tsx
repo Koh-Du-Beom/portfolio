@@ -1,51 +1,43 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Signature, ThemeSwitch } from "@/components/ui/SiteControls";
+import styles from "@/components/home/Portfolio.module.css";
 
-const PointCloudHero = dynamic(
-  () => import("@/components/canvas/PointCloudHero"),
-  { ssr: false }
-);
+const links = [
+  { href: "/projects", name: "Projects" },
+  { href: "/experience", name: "Career" },
+  { href: "/skills", name: "Skills" },
+  { href: "/about", name: "Profile" },
+];
 
 export default function HeroSection() {
+  const pathname = usePathname();
+  const [inCareer, setInCareer] = useState(false);
+
+  useEffect(() => {
+    const home = document.getElementById("home");
+    if (!home) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setInCareer(entry.intersectionRatio < .5);
+    }, { threshold: .5 });
+    observer.observe(home);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="relative flex min-h-screen items-center justify-center" aria-label="소개">
-      <PointCloudHero />
-      <div className="relative z-10 text-center">
-        <motion.h1
-          className="text-4xl font-bold tracking-tight text-zinc-100 md:text-6xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          고두범
-        </motion.h1>
-        <motion.p
-          className="mt-4 text-lg text-zinc-400 md:text-xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          AI Product Engineer
-        </motion.p>
-        <motion.div
-          className="mt-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1 }}
-        >
-          <a
-            href="#about"
-            className="inline-block animate-bounce text-zinc-500"
-            aria-label="아래로 스크롤"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
-          </a>
-        </motion.div>
-      </div>
-    </section>
+    <header className={styles.header}>
+      <Signature home={pathname === "/"} />
+      <nav aria-label="주요 메뉴">
+        {links.map(({ href, name }) => pathname === "/" && href === "/experience" ? (
+          <a key={href} href="#career" aria-current={inCareer ? "location" : undefined}>{name}</a>
+        ) : (
+          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{name}</Link>
+        ))}
+      </nav>
+      <ThemeSwitch />
+    </header>
   );
 }

@@ -1,4 +1,5 @@
-import TetrahedronPage from "@/components/TetrahedronPage";
+import SeoPageShell from "@/components/seo/SeoPageShell";
+import ProjectsSection from "@/components/sections/ProjectsSection";
 import { createPageMetadata } from "@/lib/site";
 
 export const metadata = createPageMetadata(
@@ -8,5 +9,9 @@ export const metadata = createPageMetadata(
 );
 
 export default function ProjectsPage() {
-  return <TetrahedronPage />;
+  return (
+    <SeoPageShell>
+      <ProjectsSection />
+    </SeoPageShell>
+  );
 }
