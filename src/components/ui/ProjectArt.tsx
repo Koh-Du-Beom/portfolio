@@ -118,7 +118,9 @@ function AudioWave() {
   );
 }
 
-export default function ProjectArt({ project }: { project: Project }) {
+export type ProjectMedia = Pick<Project, "id" | "screenshots">;
+
+export default function ProjectArt({ project }: { project: ProjectMedia }) {
   return (
     <span className={styles.art} data-project={project.id} aria-hidden>
       {project.id === "onprem" && <Shield />}

@@ -42,12 +42,18 @@ export const skills = [
   {
     name: "AI & Data",
     title: "RAG 구현과 AI 응답 평가",
-    text: "교육 과정에서 Python과 SQL로 데이터를 정제하고 LangGraph로 RAG 에이전트를 구현했습니다. 팀 프로젝트에서는 같은 질문을 반복해 버전별 답변 품질을 비교했습니다.",
-    tools: ["Python", "SQL", "LangChain", "LangGraph", "FastAPI"],
+    text: "야르럭 개인 실습에서 LangChain과 FAISS로 수하물 규정을 검색하고, 모델이 인용한 조항이 항공편 조건에 맞는지 검증했습니다. 여신 팀 프로젝트에서는 같은 질문을 반복해 버전별 답변 품질을 비교했습니다.",
+    tools: ["Python", "SQL", "LangChain", "FAISS", "LangGraph", "FastAPI"],
     examples: [
       { title: "AI 답변 120건의 자동 평가 결과 비교", project: "skala", caseId: "evaluation" },
       { title: "AI 판정 근거로 뉴스·미팅 기록 연동", project: "news-insight-agent", caseId: "radar" },
     ],
+    link: {
+      name: "야르럭 · SKALA 개인 실습",
+      icon: "Yarrlug",
+      title: "노선 필터로 RAG 인용 오류 해결",
+      href: "/projects/toy#yarrlug",
+    },
   },
   {
     name: "QA & Monitoring",
@@ -73,7 +79,7 @@ export const skills = [
       name: "WAW Discord Bot · Toy Projects",
       icon: "Discord",
       title: "Codex로 화면 공유 감지 로직 구현",
-      href: "/projects/toy",
+      href: "/projects/toy#waw",
     },
   },
 ];

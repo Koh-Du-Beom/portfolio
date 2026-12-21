@@ -115,7 +115,7 @@
   position: relative;
   overflow: hidden;
   --frame-height: clamp(255px,41dvh,400px);
-  height: var(--frame-height);
+  height: var(--gallery-height,var(--frame-height));
   border-radius: 12px;
   border: 1px solid var(--line);
   background: color-mix(in srgb,var(--tint) 7%,var(--surface));
@@ -384,5 +384,5 @@
   .outcomes { padding-block: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .modal[open], .modal * { animation: none !important; transition: none !important; }
+  .modal[open], .modal *, .gallery * { animation: none !important; transition: none !important; }
 }

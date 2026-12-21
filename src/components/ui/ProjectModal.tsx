@@ -11,7 +11,7 @@ import type { Project } from "@/data/projects";
 import { presentations } from "@/data/presentations";
 import { skillIcons } from "@/data/skill-icons";
 import { troubleshooting } from "@/data/troubleshooting";
-import ProjectArt, { Measurement } from "./ProjectArt";
+import ProjectArt, { Measurement, type ProjectMedia } from "./ProjectArt";
 import styles from "./ProjectModal.module.css";
 
 interface ProjectModalProps {
@@ -41,7 +41,11 @@ function Delegation() {
   );
 }
 
-function Gallery({ project, initialCase }: Pick<ProjectModalProps, "project" | "initialCase">) {
+export function Gallery({ project, initialCase, autoPlay = false }: {
+  project: ProjectMedia;
+  initialCase?: string;
+  autoPlay?: boolean;
+}) {
   const shots = project.screenshots ?? [];
   const measurement = project.id === "dpre-front";
   const delegation = project.id === "korea-slope";
@@ -58,7 +62,7 @@ function Gallery({ project, initialCase }: Pick<ProjectModalProps, "project" | "
   const gallery = useRef<HTMLElement>(null);
   const [expanded, setExpanded] = useState(false);
   const reduced = useReducedMotion();
-  const [playing, setPlaying] = useState(!initialCase && !reduced);
+  const [playing, setPlaying] = useState(autoPlay && !initialCase && !reduced);
   const [hovered, setHovered] = useState(false);
   const rotating = count > 1 && playing && !hovered && !expanded;
   const shot = shots[index];
@@ -283,7 +287,7 @@ export default function ProjectModal({ project, onClose, initialCase, children }
       <div ref={reader} className={styles.reader} tabIndex={0} role="region" aria-label="프로젝트 상세">
         <div className={styles.layout}>
           <div className={styles.media}>
-            <Gallery project={project} initialCase={initialCase} />
+            <Gallery project={project} initialCase={initialCase} autoPlay />
             <section className={styles.stack}>
               <h3>사용 기술</h3>
               <dl>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { type ReactNode } from "react";
 import {
   SiReact,
@@ -130,9 +131,11 @@ export const skillIcons: Record<string, ReactNode> = {
   Codex: <SiOpenai size={S} />,
   Discord: <SiDiscord size={S} color="#5865F2" />,
   // SKALA 교육·실습
+  Yarrlug: <Image src="/logos/yarrlug.png" alt="" width={44} height={37} />,
   Python: <SiPython size={S} color="#3776AB" />,
   SQL: <HiServer size={S} color="#4479A1" />,
   LangChain: <SiLangchain size={S} color="currentColor" />,
+  FAISS: <FiDatabase size={S} color="#528bdf" />,
   LangGraph: <SiLanggraph size={S} />,
   FastAPI: <SiFastapi size={S} color="#009688" />,
   MLflow: <SiMlflow size={S} color="#0194E2" />,
