@@ -57,7 +57,7 @@ function ProjectMenu({ pathname }: { pathname: string }) {
         onClick={() => setMode(current => current === "open" ? null : "open")}>
         Projects <FiChevronDown aria-hidden />
       </button>
-      <div id="project-links" className={styles.projectLinks} hidden={!open}>
+      <div id="project-links" className={styles.projectLinks}>
         <Link href="/projects" aria-current={pathname === "/projects" ? "page" : undefined} onClick={() => setMode(null)}>
           <FiGrid aria-hidden /> Main Projects
         </Link>

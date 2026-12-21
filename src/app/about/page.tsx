@@ -1,6 +1,7 @@
+import JsonLd from "@/components/seo/JsonLd";
 import SeoPageShell from "@/components/seo/SeoPageShell";
 import AboutSection from "@/components/sections/AboutSection";
-import { createPageMetadata } from "@/lib/site";
+import { createPageMetadata, SITE_URL } from "@/lib/site";
 
 export const metadata = createPageMetadata(
   "Profile",
@@ -11,6 +12,30 @@ export const metadata = createPageMetadata(
 export default function AboutPage() {
   return (
     <SeoPageShell>
+      <JsonLd data={{
+        "@type": "ProfilePage",
+        url: `${SITE_URL}/about`,
+        mainEntity: {
+          "@type": "Person",
+          name: "고두범",
+          url: SITE_URL,
+          image: `${SITE_URL}/profile.jpeg`,
+          jobTitle: "Software Engineer",
+          description: metadata.description,
+          sameAs: ["https://github.com/Koh-Du-Beom"],
+          knowsAbout: [
+            "React",
+            "TypeScript",
+            "Next.js",
+            "Three.js",
+            "Spring Boot",
+            "Docker",
+            "PostgreSQL",
+            "AI-assisted Development",
+            "Serverless Architecture",
+          ],
+        },
+      }} />
       <AboutSection />
     </SeoPageShell>
   );

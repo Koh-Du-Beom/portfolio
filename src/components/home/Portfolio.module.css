@@ -30,7 +30,9 @@
 .projectMenu button { display: flex; align-items: center; gap: .25em; cursor: pointer; }
 .projectMenu button svg { transition: rotate .18s; }
 .projectMenu button[aria-expanded=true] svg { rotate: 180deg; }
+.projectMenu button[aria-expanded=true] + .projectLinks { display: block; }
 .projectLinks {
+  display: none;
   position: absolute;
   top: 100%;
   left: 50%;
@@ -333,6 +335,20 @@
 }
 @media (max-width: 550px) and (min-aspect-ratio: 1/1) {
   .intro h1 span::before,.intro h1 span::after { display: none; }
+}
+@media (scripting: none) {
+  .header button, .projectLinks svg, .scene canvas, .pin .logo, .label svg, .label::after, .summary, .home::after { display: none; }
+  .header nav { gap: 0 2.3vw; flex-wrap: wrap; }
+  .projectMenu, .projectLinks { display: contents; }
+  .projectLinks a { padding: 0; font-size: clamp(11px,3.2vw,14px); }
+  .home { display: block; height: auto; padding: max(100px,14dvh) 6vw max(90px,13dvh); }
+  .intro { margin: 0; }
+  .scene { position: static; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 12px; cursor: auto; user-select: text; }
+  .pin { position: static; width: 100%; height: auto; cursor: auto; }
+  .pin .label { position: static; display: block; width: 100%; height: 100%; opacity: 1; transform: none; }
+}
+@media (scripting: none) and (max-width: 480px) {
+  .header > a span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .controls .play { display: none; }

@@ -23,8 +23,7 @@ export interface Entry {
 
 export default function Explorer({ heading, entries }: { heading: string; entries: Entry[] }) {
   const [active, setActive] = useState(0);
-  const entry = entries[active];
-  const color = presentations[entry.examples[0].project].color;
+  const color = presentations[entries[active].examples[0].project].color;
   const reduced = useReducedMotion();
   return (
     <section className={styles.explorer} style={{ "--color": color } as CSSProperties}>
@@ -32,7 +31,7 @@ export default function Explorer({ heading, entries }: { heading: string; entrie
         <h1>{heading}</h1>
         <nav className={styles.options} aria-label={heading + " 선택"}>
           {entries.map(({ name, shortName }, index) => (
-            <button key={name} aria-pressed={active === index} aria-controls="selection"
+            <button key={name} aria-pressed={active === index} aria-controls={`selection-${index}`}
               onClick={() => setActive(index)}
               onKeyDown={e => {
                 if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
@@ -56,41 +55,43 @@ export default function Explorer({ heading, entries }: { heading: string; entrie
           ))}
         </nav>
       </div>
-      <motion.div id="selection" className={styles.selection} aria-live="polite"
+      <motion.div className={styles.selection} aria-live="polite"
         onPanEnd={(event, { offset: { x, y } }) => {
           if (event.pointerType !== "touch" || Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
           setActive(current => (current - Math.sign(x) + entries.length) % entries.length);
         }}>
-        <div key={entry.name} className={styles.details}>
-          <span>{entry.name}</span>
-          <h2>{entry.title}</h2>
-          <p>{entry.text}</p>
-          {entry.tools && (
-            <ul className={styles.tools}>
-              {entry.tools.map((name, i) => (
-                <li key={name} style={{ animationDelay: i * 35 + "ms" }}>{skillIcons[name]}{name}</li>
-              ))}
-            </ul>
-          )}
-          <div className={styles.examples}>
-            {entry.examples.map(({ title, project, caseId }, i) => (
-              <button key={title} onClick={() => openProject(project, caseId)} aria-haspopup="dialog"
-                style={{ animationDelay: 80 + i * 55 + "ms" }}>
-                <ProjectLogo id={project} />
-                <small>{presentations[project].name}</small>
-                <strong>{title}</strong><FiArrowUpRight aria-hidden />
-              </button>
-            ))}
-            {entry.link && (
-              <Link href={entry.link.href}
-                style={{ animationDelay: 80 + entry.examples.length * 55 + "ms" }}>
-                <span data-logo={entry.link.icon} aria-hidden>{skillIcons[entry.link.icon]}</span>
-                <small>{entry.link.name}</small>
-                <strong>{entry.link.title}</strong><FiArrowUpRight aria-hidden />
-              </Link>
+        {entries.map((entry, index) => (
+          <section key={entry.name} id={`selection-${index}`} className={styles.details} data-active={active === index}>
+            <span>{entry.name}</span>
+            <h2>{entry.title}</h2>
+            <p>{entry.text}</p>
+            {entry.tools && (
+              <ul className={styles.tools}>
+                {entry.tools.map((name, i) => (
+                  <li key={name} style={{ animationDelay: i * 35 + "ms" }}>{skillIcons[name]}{name}</li>
+                ))}
+              </ul>
             )}
-          </div>
-        </div>
+            <div className={styles.examples}>
+              {entry.examples.map(({ title, project, caseId }, i) => (
+                <button key={title} onClick={() => openProject(project, caseId)} aria-haspopup="dialog"
+                  style={{ animationDelay: 80 + i * 55 + "ms" }}>
+                  <ProjectLogo id={project} />
+                  <small>{presentations[project].name}</small>
+                  <strong>{title}</strong><FiArrowUpRight aria-hidden />
+                </button>
+              ))}
+              {entry.link && (
+                <Link href={entry.link.href}
+                  style={{ animationDelay: 80 + entry.examples.length * 55 + "ms" }}>
+                  <span data-logo={entry.link.icon} aria-hidden>{skillIcons[entry.link.icon]}</span>
+                  <small>{entry.link.name}</small>
+                  <strong>{entry.link.title}</strong><FiArrowUpRight aria-hidden />
+                </Link>
+              )}
+            </div>
+          </section>
+        ))}
       </motion.div>
     </section>
   );

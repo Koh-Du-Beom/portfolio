@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/site";
 
 export const metadata = createPageMetadata(
   "Skills",
-  "React, TypeScript, Spring Boot, PostgreSQL, Docker 및 Claude Code 실무 역량과 SKALA AI·데이터 교육 경험을 소개합니다.",
+  "React와 Spring Boot 기반 웹 개발, 배포 자동화, 테스트 경험을 소개합니다. SKALA 개인 실습 야르럭에서는 LangChain과 FAISS로 수하물 규정 RAG를 구현했습니다.",
   "/skills",
 );
 

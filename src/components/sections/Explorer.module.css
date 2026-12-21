@@ -47,6 +47,7 @@
   transition: background-color .6s;
 }
 .details { animation: reveal .5s both; }
+.details[data-active=false] { display: none; }
 .details > span { font-size: clamp(13px,1.05vw,17px); color: var(--accent); letter-spacing: -.01em; }
 .details h2 { margin: 8px 0 12px; font-size: clamp(26px,2.25vw,36px); letter-spacing: -.04em; line-height: 1.3; font-weight: 700; text-wrap: balance; }
 .details p { max-width: 39em; line-height: 1.72; color: var(--color-zinc-300); font-size: clamp(16px,1.21vw,18px); letter-spacing: -.02em; text-wrap: pretty; }
@@ -139,6 +140,14 @@
 @media (max-width: 360px) {
   .tools { gap: 5px; }
   .tools li { font-size: 12px; gap: 4px; padding-inline: 6px; }
+}
+@media (scripting: none) {
+  .explorer { display: block; max-width: 760px; margin-inline: auto; }
+  .options { display: none; }
+  .details[data-active=false] { display: block; }
+  .details + .details { margin-top: 48px; }
+  .examples button { grid-template-columns: auto 1fr; cursor: default; }
+  .examples button > svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page main, .page main * { animation: none !important; transition: none !important; }

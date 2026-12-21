@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/lib/site";
 import styles from "./page.module.css";
 
 export const metadata = createPageMetadata(
-  "Toy Projects",
+  "Toy Projects · 야르럭 RAG와 WAW Discord Bot",
   "SKALA 개인 실습으로 진행한 야르럭의 항공 수하물 규정 RAG와 친구들의 서버에서 운영한 WAW Discord Bot을 소개합니다.",
   "/projects/toy",
 );
