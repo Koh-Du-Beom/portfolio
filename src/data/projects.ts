@@ -1,243 +1,213 @@
+export interface Screenshot {
+  label: string;
+  caseId?: string;
+  src: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
   id: string;
   organization: string;
-  role: string;
-  title: string;
-  summary: string;
   period: string;
-  stack: string[];
+  title: string;
+  role: string;
   description: string;
-  bullets: string[];
-  metrics?: { label: string; value: string }[];
-  screenshots?: { src: string; caption: string; width: number; height: number }[];
+  contributions: [string, string][];
+  outcomes?: [label: string, value: string, context?: string][];
+  stack: [group: string, tools: string[]][];
+  screenshots?: Screenshot[];
   links?: { label: string; href: string }[];
+  caseHeading?: string;
 }
 
 export const projects: Project[] = [
   {
     id: "dpre-front",
-    links: [{ label: "dpre.kr", href: "https://dpre.kr/" }],
     organization: "디프리",
-    role: "프론트엔드 전담 · 백엔드 API 공동 개발 · 인프라",
-    title: "비탈면 유지관리 플랫폼 · dpre.kr",
-    summary: "현장 조사자가 비탈면을 3D로 측정·분석하고 법정 조사 보고서를 작성하는 플랫폼",
     period: "2024.12 – 2026.06",
+    title: "비탈면 유지관리 플랫폼 · dpre.kr",
+    role: "프론트엔드 전담 · 백엔드 API 공동 개발 · 인프라",
+    description: "현장 조사자가 비탈면을 3D로 측정하고 법정 조사 보고서를 작성하는 서비스입니다.",
+    contributions: [
+      ["3D 뷰어", "Potree에 연속 거리와 다중 높이 측정 도구를 추가하고 GPS 좌표로 사진을 지형에 연결했습니다."],
+      ["백엔드", "이미지 교체 실패 시 원본을 유지하도록 API를 개선했습니다. 백엔드 커밋 272건 중 73건을 작성했습니다."],
+      ["인프라", "NCP에서 업로드용 서명 URL을 발급하고 Workers로 3D 데이터를 구간별로 제공했습니다. R2 이전과 배포 자동화도 맡았습니다."],
+      ["분석 알림", "분석 담당자의 API를 연동하고, 화면을 닫아도 완료·실패를 알 수 있도록 메일 발송 함수를 개발했습니다."],
+    ],
+    outcomes: [
+      ["월 예상 비용 절감", "약 60%", "약 100만 → 40만 원"],
+      ["법정 조사 보고서", "7종", "사진·측정값 PDF 출력"],
+      ["단위 테스트", "30개", "이미지 처리·복구"],
+    ],
     stack: [
-      "React", "TypeScript", "Three.js", "jQuery", "Spring Boot", "JPA", "QueryDSL", "MySQL",
-      "Cloudflare R2", "Workers", "NCP", "GitHub Actions", "Docker Compose", "nginx",
+      ["화면", ["React", "TypeScript", "Three.js", "Potree"]],
+      ["서버", ["Java", "Spring Boot", "JPA", "QueryDSL", "MySQL"]],
+      ["전송", ["NCP Cloud Functions", "Cloudflare R2", "Workers"]],
+      ["배포", ["GitHub Actions", "Docker Compose", "nginx"]],
     ],
-    description:
-      "현장 조사자가 3D 지형을 측정하고 법정 보고서를 작성하는 서비스입니다. 화면 개발을 전담하고 백엔드 API 공동 개발, 스토리지 이전과 배포 자동화를 맡았습니다.",
     screenshots: [
-      { src: "/projects/slope-platform.jpeg", width: 1600, height: 900, caption: "3D 비탈면 뷰어와 현장 조사 평가표" },
+      { label: "현장 사진", src: "/projects/slope-field-photos.png", width: 1306, height: 779, caption: "촬영 지점에 연결한 현장 사진과 구간별 거리" },
+      { label: "조사 평가표", src: "/projects/slope-platform.jpeg", width: 1600, height: 900, caption: "3D 지형을 보면서 작성하는 현장 조사 평가표" },
     ],
-    bullets: [
-      "서버의 GPU 분석이 장기간 이어져 사용자가 화면에서 완료를 기다리기 어려웠습니다. 접수 안내 후 완료·실패를 메일로 받는 방식을 제안하고, 담당자가 구현한 서버리스 분석 API를 연동하고 메일 함수를 개발·배포했습니다. 일반 변환은 접수와 알림을 분리하고, 후속 분석에 필요한 결과 LAS만 polling했습니다.",
-      "여러 분석 기능을 조합하는 제품에서 기능별 책임과 의존 방향을 명확히 할 필요가 있었습니다. 디렉터리에 흩어진 API·상태·화면 코드를 기능별로 모으고, 공통 코드와 앱 구성을 분리했습니다. FSD의 책임 분리·단방향 의존성 원칙을 일부 차용해, 기능을 추가하거나 조합할 때 코드의 위치와 참조 방향을 판단할 기준을 마련했습니다.",
-      "현장 조사에 필요한 측정·기록·보고서 작성을 제품 안에서 이어가기 위해 오픈소스 Potree를 확장했습니다. 측정 저장·복원, 연속거리·다중높이 측정과 CSV·GPS 데이터 표시를 구현하고, 현장 사진을 GPS 위치에 맞춰 3D 화면에 연결했습니다. 측정 결과와 사진을 7종 법정 조사 보고서 양식에 반영해 PDF로 출력하도록 했습니다.",
-      "QC 사항을 한곳에 모아 관리할 창구가 없어 혼자 대응하는 과정에서 일부 항목이 누락됐고, 대응 여부도 수동으로 확인해야 했습니다. 사용자 1:1 문의와 관리자 답변 화면을 구현하고 답변 메일을 연결해 제품 안에서 의견을 남기고 답변받는 경로를 마련했습니다.",
-      "API 응답과 화면에서 사용하는 데이터 구조가 타입으로 명시되지 않아, 변경 시 영향을 받는 코드를 파악하기 어려웠습니다. TypeScript로 전환하고 응답·상태·컴포넌트 입력 타입을 정의해, 타입 불일치를 실행 전에 확인하도록 했습니다.",
-      "시설물 마커가 많아질 때 지도 렌더링 부담을 줄이기 위해 클러스터링과 메모이제이션을 적용했습니다. 모바일 3D 뷰어에서는 메모리 부족에 대응해 표시할 점의 수와 동시 로딩 노드 수를 조정했습니다.",
-      "전화·메신저로 업무와 개선 요청이 전달돼, 어떤 요청이 진행 중이고 어디까지 반영됐는지 추적하기 어려웠습니다. GitHub Projects 도입을 제안하고 요청 등록·개발 분류·마감일·완료 확인 흐름을 보드로 구성했습니다. 비개발 구성원도 요청을 등록하고 결과를 확인할 수 있도록 PDF 사용 가이드를 제작·배포했습니다.",
-      "하나의 계정으로 여러 브라우저에 로그인해야 하는 요구가 생겼지만, 기존에는 계정당 refresh token을 하나만 보관해 동시 로그인을 유지하기 어려웠습니다. 브라우저별 로그인 세션을 유지하도록 저장 구조를 바꾸고, refresh token은 HttpOnly 쿠키로, access token은 프론트엔드 메모리로 옮겼습니다. 토큰 갱신·만료·로그아웃 처리도 함께 정리해 다중 브라우저 로그인을 지원했습니다.",
-      "API 요청 실패를 단순 오류로만 안내하면 사용자가 원인과 다음 조치를 판단하기 어려웠습니다. 오류 상황별 HTTP 상태 코드와 응답 정보를 정리하고, 중복 요청 안내나 기존 데이터 복원 등 원인에 맞는 후속 처리를 화면에 연결했습니다.",
-      "이미지 교체 중 DB 갱신에 실패하면 스토리지에는 새 파일이 남고 기존 상태와 불일치할 수 있었습니다. 외부 스토리지 처리와 DB 트랜잭션 범위를 분리하고, 실패 시 신규 파일을 정리하며 커밋 후에만 기존 파일을 삭제하도록 순서를 개선했습니다.",
-      "DB 커밋 이후 파일 삭제가 실패한 경우에도 작업을 기록하고 재시도할 수 있도록 구성했습니다. 이미지 처리의 예외와 보상 동작을 검증하는 단위 테스트 30개를 작성했습니다.",
-      "외주 범위와 완료 기준이 구두로 흩어져 있어, 어디까지 구현해야 하고 무엇을 확인해야 완료로 볼지 공통 기준이 부족했습니다. 인증·권한·스토리지 정책을 반영한 API 명세와 개발 일정, 연동·배포·검수 절차를 기술 과업지시서로 작성하고, 이를 기준으로 결과물을 검수·인계했습니다.",
-      "로컬에서 tar 파일을 만들어 SCP로 전송하고 서버에서 이미지를 불러와 기동하는 수동 배포가 반복됐습니다. GitHub Actions를 직접 도입해 빌드·전송을 자동화하고, 서버의 Docker Compose 빌드·기동과 nginx 요청 분기까지 연결해 수동 배포 절차를 파이프라인으로 옮겼습니다.",
-      "NCP POC에서 분석 엔진으로 원본을 전달하거나 Viewer가 결과를 조회할 때 outbound 비용이 반복되는 구조를 발견해 NCP 유지·결과 데이터 추가 분할·R2를 비교했습니다. 동일 예상 트래픽에서 NCP 월 약 100만 원, R2 약 40만 원으로 약 60%의 예상 비용 절감을 추산해 R2로 전환했습니다. 이전한 파일의 SHA-256 해시를 대조하고 3D Viewer에서 열어 데이터 무결성과 서비스 호환성을 확인했습니다. 원본·처리 중간물·뷰어 결과의 저장소를 분리해 역할이 끝난 중간물만 정리하도록 구성했습니다.",
-      "대용량 파일을 애플리케이션 서버가 직접 중계하지 않도록 NCP Cloud Functions에서 R2 presigned URL을 발급해 브라우저가 스토리지로 직접 전송하게 했습니다. 3D 점군 변환 결과는 Cloudflare Worker가 공개 URL 요청에 R2 객체와 구간 데이터(Range)를 응답하도록 구현해 업로드·조회 경로를 분리했습니다.",
-    ],
-    metrics: [
-      { label: "스토리지 월 예상 비용 절감", value: "약 60%" },
-      { label: "백엔드 커밋 작성", value: "26.8% (73/272)" },
-      { label: "이미지 처리 단위 테스트", value: "30개" },
-      { label: "Frontend · 서비스 화면 개발 기여도", value: "100%" },
-      { label: "법정 조사 보고서", value: "7종" },
-    ],
+    links: [{ label: "dpre.kr", href: "https://dpre.kr/" }],
+    caseHeading: "3D 측정과 파일 처리",
   },
   {
     id: "onprem",
     organization: "디프리",
-    role: "망 분리 · 접근 통제 · 현장시험 대응",
-    title: "규제샌드박스 폐쇄망 실증",
-    summary: "급경사지 촬영 자료의 저장망, AI 분석망, 결과 조회망을 분리한 스마트 실증 사업",
     period: "2025.09 – 2026.06",
+    title: "규제샌드박스 폐쇄망 실증",
+    role: "망 분리 · 접근 통제 · 현장시험 대응",
+    description: "완주군 담당자가 폐쇄망에서 급경사지 촬영 자료를 분석하고 결과를 확인하는 서비스입니다.",
+    contributions: [
+      ["인프라", "자료 저장과 분석, 결과 열람을 분리하고 내부 스토리지를 분석 엔진과 연동했습니다."],
+      ["현장 운영", "외부 보안업체 두 곳과 인증 연동을 조율했습니다. 완주군 업무용 PC에 실행 정책을 적용한 뒤 현장에서 사용할 절차를 인계했습니다."],
+      ["공인시험", "국토교통과학기술진흥원(KAIA)의 현장점검에 대응하고 KS X ISO/IEC 25023에 따라 보안과 파일 전송 정확성 시험 절차를 작성했습니다."],
+    ],
     stack: [
-      "Docker",
-      "nginx",
-      "TLS",
-      "MinIO",
-      "VPN",
+      ["인프라", ["Docker", "nginx", "MinIO"]],
+      ["보안", ["VPN", "TLS", "OTP", "AppLocker"]],
     ],
-    description:
-      "보안구역 인프라 구축 · 현장 보안심사 및 공인 품질시험 대응",
-    bullets: [
-      "공개제한 공간정보의 저장·분석 환경을 별도 내부망에 구성하고 외부 업체와 접근통제·DB 암호화·2차 인증 적용을 협업했습니다. 현장 보안감사 지적사항을 조치하고 ISO/IEC 25023 기반 보안·파일 전송 정확성 11개 시험 항목에 대응해 KOLAS 공인시험성적서를 발급받았습니다.",
-      "MinIO의 presigned URL로 파일을 요청할 때 403 오류가 발생하자 직접 접근과 nginx 경유 요청을 비교했습니다. 인증서·프록시 구성을 점검·조정하고 웹과 Python 분석엔진의 파일 전송이 정상적으로 동작하는지 확인했습니다.",
-      "완주군 실증사업에서 현장 담당자가 업무용 Windows PC로 자료를 전송하고 결과를 조회할 수 있도록 접속 환경을 구성했습니다. 일반 업무 계정·관리 계정 분리와 프로그램 실행·통신 제한 정책을 적용하고 허용·차단 동작과 이용 절차를 확인했습니다.",
-      "보안구역의 운영 구조와 배포·검수 절차를 문서로 정리하고 인계했습니다.",
-    ],
-    metrics: [
-      { label: "현장 보안심사", value: "통과" },
-      { label: "KOLAS 공인시험성적서", value: "발급" },
-      { label: "시험 항목 대응", value: "11개" },
-    ],
+    caseHeading: "현장 검증과 인계",
   },
   {
     id: "korea-slope",
     organization: "디프리",
-    role: "전자결재·예산 화면 개발 · 정책 공동 설계",
-    title: "한국급경사지안전협회 업무시스템",
-    summary: "한국급경사지안전협회의 전자결재 문서와 사업별 예산 집행을 연결하는 내부 시스템",
     period: "2026.01 – 2026.06",
+    title: "한국급경사지안전협회 업무 시스템",
+    role: "프론트엔드 전담 · 협회 업무 정책 공동 설계",
+    description: "협회 실무자가 전자결재와 사업별 예산 집행을 한곳에서 관리하는 서비스입니다.",
+    contributions: [
+      ["화면 개발", "전자결재·예산·사업 관리 화면을 FSD 기반으로 개발했습니다. 조직도에서 결재선을 정하고, 전자서명을 거쳐 문서를 PDF로 출력할 수 있게 했습니다."],
+      ["예산 관리", "협회 실무자와 최종 승인된 결의만 집행액에 반영하기로 정했습니다. 결의에 이미 연결된 품의는 다시 선택할 수 없게 했습니다."],
+      ["AI 활용", "Claude Code가 협회 정책과 API 명세를 참조하도록 개발 환경을 설계했습니다. 생성된 코드를 검토하고 실제 화면에서 정책대로 동작하는지 확인했습니다."],
+      ["업무 인계", "협회 요구사항과 구현 화면을 하나씩 연결한 문서와 사용자 매뉴얼을 인계했습니다."],
+    ],
+    outcomes: [
+      ["운영비 추가·검수", "약 20분", "유사 작업 약 1시간 · 단일 사례"],
+      ["화면 개발 기여도", "100%"],
+      ["AI 환경 설계·검수", "100%"],
+    ],
     stack: [
-      "React",
-      "TypeScript",
-      "Feature-Sliced Design",
-      "TanStack Query",
-      "jsPDF",
-      "Claude Code",
-      "Zustand",
+      ["화면", ["React", "TypeScript", "Vite", "MUI"]],
+      ["상태", ["TanStack Query", "Zustand"]],
+      ["도구", ["jsPDF", "Claude Code"]],
     ],
-    description:
-      "전자결재 · 예산관리 · 사업관리의 미정 업무 규칙 구체화 및 프론트엔드 전담",
     screenshots: [
-      { src: "/projects/association-approval-route.png", caption: "지출품의서의 결재선과 단계별 상태", width: 1154, height: 665 },
-      { src: "/projects/association-budget.png", caption: "사업 현황과 예산 집행 내역", width: 1794, height: 374 },
-      { src: "/projects/association/delegation.png", caption: "업무 정책·API 명세 기반 Claude Code 개발 위임 및 통합 검수 흐름", width: 1376, height: 754 },
+      { label: "전자결재", src: "/projects/association-approval-route.png", caption: "현장조사 계획 품의와 담당자별 결재 상태", width: 1154, height: 665 },
+      { label: "사업 예산", caseId: "budget", src: "/projects/association-budget.png", caption: "사업별 집행액과 소진율, 품의 대비 결의 완료율", width: 1794, height: 374 },
     ],
-    bullets: [
-      "React·TypeScript로 전자결재·예산관리·사업관리 화면을 개발했습니다. 기안·상신·승인·반려, 조직도 기반 결재선과 전자서명, PDF 문서 생성 및 사업·결재 문서의 연결을 구현했습니다.",
-      "여러 업무에서 같은 문서와 상태를 사용할 수 있도록 FSD 기반 공통 컴포넌트·훅·타입 관리 규칙을 정리했습니다. Claude Code가 업무 정책·API 명세·공통 개발 지침을 참조하도록 구성하고 변경된 코드의 정책 준수와 테스트·빌드를 검수했습니다.",
-      "협회 운영비를 추가할 때 예산 API, 결재 작성·상세, 관리자 화면 변경을 나누어 병렬 위임했습니다. 통합 오류를 수정하고 화면에서 운영비와 사업 예산이 구분되는지 확인하기까지 약 20분이 걸렸습니다. 평소 유사 항목에 들이던 약 1시간과 비교한 단일 경험입니다.",
-      "지출 요청서(품의)와 집행 확정 문서(결의)의 금액이 예산 현황에 함께 합산돼, 같은 지출이 두 번 계산될 수 있었습니다. 최종 승인된 결의만 집행액에 반영하도록 화면을 수정하고 백엔드 담당자와 집계 기준을 맞춰, 요청 금액이 중복 반영되지 않도록 했습니다.",
-      "협회는 지출품의를 불러와 결의서를 작성하도록 요구했지만, 이미 처리한 품의를 구분할 기준이 없어 같은 요청을 다시 처리할 수 있었습니다. 이 위험을 제기하고 백엔드 담당자와 품의·결의의 연결 방식과 조회 기준을 구체화했습니다. 승인된 품의 중 아직 결의에 연결되지 않은 건만 선택해 작성하도록 구현해, 지출 요청과 후속 처리가 연결되는 흐름을 만들었습니다.",
-      "내가 승인한 문서도 이후 결재자의 처리에 따라 진행·완료·반려 상태가 달라지므로, 내 결재 차례와 문서의 최종 상태를 구분할 필요가 있었습니다. 결재 순서별 화면 표시 기준을 정리해 백엔드 담당자에게 조회 API를 요청하고, 수신함에서 결재 대기 문서와 참여 문서의 진행 상태를 각각 확인하도록 연동했습니다.",
-      "고객의 설명만으로 구현 여부를 판단하기 어려워, 협회 요구사항을 실제 화면과 대응시킨 이행도 문서와 사용자 매뉴얼을 작성했습니다. 고객의 개선 요청을 동작·입력 기준으로 구체화해 수정하고 퇴사 시점까지 운영·QA를 담당했습니다.",
-    ],
-    metrics: [
-      { label: "Frontend · 업무 시스템 화면 개발 기여도", value: "100%" },
-      { label: "AI-assisted · 개발 환경 설계·검수 기여도", value: "100%" },
-      { label: "Business · 업무 정책", value: "공동 설계" },
-    ],
+    caseHeading: "AI 개발 위임과 검수",
   },
   {
     id: "news-insight-agent",
     organization: "SK AI Leader Academy",
-    role: "5인 팀 · 회원·관리자 화면 및 API 개발",
-    title: "SKTCH · News Insight Agent",
-    summary: "스타트업의 최근 뉴스와 과거 미팅 기록을 대조해 협업 기회를 찾는 AI 뉴스 분석 서비스",
     period: "2026.11 – 2026.12",
-    metrics: [
-      { label: "Frontend · 작성·수정·리뷰한 병합 PR", value: "86.1% (68/79)" },
-      { label: "Backend · 작성·수정·리뷰한 병합 PR", value: "91.2% (62/68)" },
+    title: "SKTCH · News Insight Agent",
+    role: "5인 팀 · 회원·관리자 화면과 API 개발",
+    description: "스타트업 뉴스와 과거 미팅 기록을 AI로 분석해 협업 기회를 찾는 서비스입니다.",
+    contributions: [
+      ["화면 설계", "Figma로 기업 탐색과 운영 화면을 설계하고 Next.js로 구현했습니다. AI 엔지니어의 분석 결과를 연동해 최근 3개월의 사건과 근거 기사를 함께 볼 수 있게 했습니다."],
+      ["API 개발", "기업 등록, 뉴스 검색, 주간 브리핑 발행, 협업 Radar 상태 조회 API를 개발했습니다. 통합 PR을 포함해 팀에서 병합한 PR 130건 중 82건을 작성했습니다."],
+      ["이관 검증", "이관 문서 5종을 작성하고 새로운 GCP 환경에서 뉴스 수집부터 브리핑 발행까지 검증했습니다."],
+    ],
+    outcomes: [
+      ["뉴스 검색 시간 단축", "96%", "로컬 9.543초 → 0.377초"],
+      ["기업 목록 연관 SQL", "200회 → 2회", "관리자 화면 100곳"],
+      ["레이아웃 검사 통과", "540회", "엔진 3종 · 너비 4종"],
+    ],
+    stack: [
+      ["화면", ["Next.js", "TypeScript"]],
+      ["서버", ["Spring Boot", "JPA", "QueryDSL", "PostgreSQL"]],
+      ["검증", ["Playwright"]],
     ],
     screenshots: [
-      { src: "/projects/radar-progress.png", caption: "협업 Radar에서 분석 단계와 근거를 확인하는 화면", width: 2400, height: 1800 },
-      { src: "/projects/sktch/weekly-briefing.png", caption: "주간 브리핑 전체 화면 · 핵심 이슈, 주목할 기업과 변화, 근거 기사", width: 2400, height: 2186 },
-      { src: "/projects/sktch/company-insight.png", caption: "기업 분석 · 리프그리드의 기간별 사건 연표와 근거", width: 2200, height: 1320 },
+      { label: "주간 브리핑", src: "/projects/sktch/weekly-briefing.png", caption: "주간 브리핑의 핵심 변화와 근거 기사", width: 2400, height: 2186 },
+      { label: "협업 Radar", caseId: "radar", src: "/projects/radar-progress.png", caption: "협업 Radar의 분석 진행 상황과 뉴스·미팅 근거", width: 2400, height: 1800 },
+      { label: "사건 연표", caseId: "timeline", src: "/projects/sktch/company-insight.png", caption: "기업별 최근 3개월의 사건 연표와 월별 근거", width: 2200, height: 1320 },
     ],
     links: [
       { label: "샘플 데이터 데모", href: "https://news-insight-agent.dubeom.com/" },
-      { label: "Figma 화면 설계", href: "https://www.figma.com/design/RYCECXWZdcxYlBwrKdteJu/SKTCH?node-id=0-1" },
+      { label: "Figma 설계", href: "https://www.figma.com/design/RYCECXWZdcxYlBwrKdteJu/SKTCH?node-id=0-1" },
     ],
-    stack: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "OpenAPI", "Figma"],
-    description:
-      "뉴스 시그널과 미팅 이력을 연결해 협업 후보와 다음 미팅의 질문을 검토하는 AI 에이전트 플랫폼 · 5인 팀에서 AI 엔지니어와 협업해 서비스 화면과 API 개발 및 연동 담당",
-    bullets: [
-      "기업 100곳을 조회할 때 참여사업과 식별자를 기업마다 조회하던 부분을 일괄 조회로 바꿨습니다. 로컬 관리자 목록에서 연관 SQL은 200회에서 2회로, 응답 시간 P95는 21.4ms에서 6.8ms로 줄었습니다.",
-      "이관 문서 5종을 작성하고 새 GCP 환경에서 뉴스 수집부터 브리핑 발행까지 확인했습니다.",
-      "Figma로 회원용 기업 탐색·사건 연표와 관리자용 기업·미팅 관리 화면을 설계했습니다. Next.js로 회원·관리자 화면을 구현하고 Spring Boot·PostgreSQL 기반 인증·계정 관리, 기업 등록·승인, 뉴스·미팅 조회 API를 개발했습니다.",
-      "팀원 PR을 리뷰하고 통합 QA 후 모바일 목록과 운영 통계를 수정했습니다. 프론트엔드와 백엔드 각각의 병합 PR에서 직접 작성한 건, 해당 영역의 코드를 수정한 건, 공식 리뷰를 남긴 건을 중복 없이 집계했습니다. 통합 PR을 포함하며, 직접 개설한 PR은 FE 57건, BE 55건입니다.",
-      "macOS Safari에서 미리보기 카드가 비어 보이던 배율 오류를 수정했습니다. Google Modern Web Guidance CLI와 MDN 호환성 자료를 참고해 공개·회원·운영 화면의 방문 시나리오 45개를 Playwright 회귀 테스트로 만들었습니다. Chromium·Firefox·WebKit에서 네 가지 화면 너비로 레이아웃 검사 540회를 통과했고, 실제 macOS Safari에서도 같은 시나리오를 확인했습니다.",
-      "로컬 PostgreSQL에서 기업 CSV 250행 등록 중 변경 이력 UPDATE를 124,751회에서 0회로 줄였습니다. 동시 단건 등록 응답은 27.263초에서 0.543초로 98.0% 단축됐고, 1,000번째 행 중복 시 파일 전체가 롤백되는지 확인했습니다.",
-      "기사 약 400만 건의 로컬 DB에서 90일 뉴스 검색의 건수와 목록이 일치 사건을 재사용하게 바꿔 결과 20건의 화면 데이터 수신 중앙값을 9.543초에서 0.377초로 96.0% 줄였습니다.",
-      "주간 브리핑의 집계·발행 API와 회원 화면을 구현했습니다. AI 엔지니어가 제공한 분석 결과를 화면에 연결해 사용자가 이슈별 근거 기사를 확인하고 이전 발행본을 다시 볼 수 있게 했습니다.",
-      "기업 상세의 초기 Figma 시안에서 연간 분석과 기간별 사건 연표를 분리했습니다. 최종 Company Intelligence는 최근 3개월의 사건을 분석합니다. 분석 기준일을 따로 표시하고 월별 근거를 펼친 상태와 모바일 읽기 순서를 설계한 뒤, 같은 데이터로 구현 화면을 대조했습니다.",
-      "주당 평균 600건 이상을 수집하는 팀 파이프라인의 적재 단계에서 기사·사건·근거·AI 평가가 함께 반영되도록, 동일 주차의 최대 50건 배치를 트랜잭션으로 처리했습니다. 통합 테스트에서 평가 저장 실패 시 관련 6개 테이블에 남은 행이 0건임을 확인하고 재시도 성공도 검증했습니다.",
-      "주간 브리핑 발행·구독 관리, 이메일·텔레그램 발송과 장애 후 복구를 구현했습니다. 가상 구독자 200명이 두 채널을 모두 구독한 로컬 부하 테스트에서 이메일 200건과 텔레그램 200건을 총 31초에 발송했습니다.",
-      "협업 Radar는 같은 기업·기간의 분석 요청이 동시에 들어오면 먼저 시작된 분석을 함께 보여줍니다. 화면은 약 2초마다 실행 상태를 조회해 현재 단계와 새로 수집된 뉴스·미팅 근거를 실시간으로 보여줍니다. 분석이 끝나면 조회를 멈춥니다. 새로고침 후 근거와 판정을 이어 보며 완료 이력 한 건만 남는 것을 검증했습니다.",
-    ],
+    caseHeading: "분석 요청과 서비스 성능",
   },
   {
     id: "skala",
     organization: "SK AI Leader Academy",
-    role: "6인 팀 PM · 서비스 설계와 통합 검증",
-    title: "SKALA · 피부과·성형외과 다국어 상담 서비스",
-    summary: "외국인의 피부과·성형외과 상담과 예약, 시술 전후 안내를 돕는 다국어 서비스",
     period: "2026.10",
-    stack: ["AI Agent 검증", "API 연동", "Codex", "Loki", "Alloy", "Prometheus", "Grafana"],
-    description:
-      "SK AI Leader Academy 교육 프로젝트 · 외국인 고객 대상 · PM · 서비스 설계 및 AI Agent 검증",
+    title: "여신 · 다국어 병원 상담",
+    role: "6인 팀 PM · 서비스 설계와 통합 검증",
+    description: "외국인 고객의 피부과·성형외과 상담과 예약, 시술 후 관리를 돕는 다국어 서비스입니다.",
+    contributions: [
+      ["통합 조율", "예시 응답으로 화면과 서버를 먼저 연결하자고 제안했습니다. AI 답변 개선과 통합 테스트를 병행하고, PR 검토와 병합, 최종 발표를 맡았습니다."],
+      ["검증 설계", "서비스 설계서에 기능별 예상 동작을 적고, 성능 측정 계획에 첫 응답과 답변 완료 시점을 구분했습니다. 검증 결과서에는 잘못된 답변의 원인과 수정 전후 원문도 남겼습니다."],
+      ["모니터링", "로컬 서비스 9개의 로그를 수집하고 Grafana에서 시나리오별 응답 시간을 확인할 수 있게 했습니다."],
+    ],
+    outcomes: [
+      ["중국어 답변 완료", "약 70% 단축", "중앙값 14.7초 → 4.4초"],
+      ["구현 기능 검증", "31개", "기획 4개 별도 구분"],
+      ["반 내 프로젝트 평가", "팀 2위"],
+    ],
+    stack: [
+      ["측정", ["SSE", "Prometheus", "Grafana"]],
+      ["로그", ["Loki", "Alloy"]],
+    ],
     screenshots: [
-      { src: "/projects/hospital-demo.png", caption: "영어로 진행한 상담과 한국어 상담사 화면", width: 1170, height: 655 },
+      { label: "통역 상담", src: "/projects/hospital-demo.png", caption: "영어로 상담하는 고객과 한국어로 응대하는 병원 상담사", width: 1170, height: 655 },
+      { label: "AI 병원 검색", caseId: "conditions", src: "/projects/yeoshin/ai-search.gif", caption: "시술·지역·날짜에 맞는 병원 찾기", width: 480, height: 720 },
+      { label: "상담사 연결", src: "/projects/yeoshin/handoff.gif", caption: "상담 요약을 확인하고 공유에 동의한 뒤 상담사에게 연결", width: 480, height: 720 },
+      { label: "예약 요청", src: "/projects/yeoshin/booking.gif", caption: "시술과 가격, 방문 일시를 선택해 예약 요청", width: 480, height: 720 },
+      { label: "예약 승인", src: "/projects/yeoshin/admin.gif", caption: "병원 관리자가 요청 내용을 검토하고 예약 승인", width: 960, height: 540 },
+      { label: "사후 관리", src: "/projects/yeoshin/aftercare.png", caption: "시술 후 문의에 대한 안내와 병원 연결", width: 780, height: 1688 },
     ],
-    bullets: [
-      "서버와 DB 조건을 고정하고 영어·중국어 질문을 버전별로 열 번씩 총 40회 보냈습니다. 첫 문구가 도착한 시점과 SSE 완료 이벤트를 받은 시점을 따로 기록했습니다.",
-      "기존 병원 탐색·상담·예약 서비스를 예약 이후 안내와 후기까지 확장하는 과정에서, 사용자 여정과 기능별 동작·예외 상황을 정리했습니다. 이를 사용자 시나리오·인수조건과 연결해 서비스 설계서를 작성하고, 팀이 구현할 범위와 완료 여부를 판단할 기준을 구체화했습니다. 최종 검증 결과서에서는 구현 기능 31개 ID를 실제 확인 결과에, 기획 단계의 직원 지원 4개 ID를 인수조건에 연결했습니다.",
-      "AI 응답 형식과 통합 일정을 합의하고 예시 응답을 활용한 화면·서버 연동 검증을 제안해 AI 개선과 서비스 통합을 병행했습니다. 동일한 중국어 확인 질문의 응답 완료 시간을 비교해 중앙값이 14.7초에서 4.4초로 개선된 것을 확인하고, 답변 원문·오류 및 검증 조건을 결과서에 정리했습니다. 기한 내 통합과 최종 발표를 마치고 반 내 프로젝트 평가 2위를 기록했습니다.",
-      "서비스별 실행 기록과 AI Agent 측정 결과를 함께 확인하기 위해 Loki·Alloy 로그 수집과 Prometheus·Grafana 대시보드를 도입했습니다. 로컬 검증 환경에서 9개 서비스의 로그와 시나리오별 응답 시간을 조회할 수 있게 했습니다.",
-    ],
-    metrics: [
-      { label: "모니터링 구성 파일 작성 · README 포함", value: "100% (9/9)" },
-      { label: "역할", value: "PM · 설계·검증" },
-      { label: "중국어 응답 시간 중앙값 검증", value: "약 70% 단축" },
-      { label: "반 내 프로젝트 평가", value: "2위" },
-      { label: "로컬 로그 조회", value: "9개 서비스" },
-    ],
+    caseHeading: "상담 시나리오와 응답 검증",
   },
   {
     id: "capstone",
     organization: "전북대학교 · 코스콤",
-    role: "산학실전캡스톤 · 화면과 API 개발",
-    title: "코스콤 연계 데이터 기반 주식투자 포트폴리오",
-    summary: "약 2,400개 종목의 기술지표를 비교하고 투자 전략을 백테스트하는 주식 분석 도구",
     period: "2024.09 – 2024.12",
+    title: "SuperFantastic · 주식 분석",
+    role: "산학실전캡스톤 · 화면과 API 개발",
+    description: "종목별 기술지표를 비교하고 과거 주가로 투자 전략을 검증하는 주식 분석 서비스입니다.",
+    contributions: [
+      ["분석 화면", "종목 탐색 화면과 Next.js API를 개발했습니다. 팀원이 만든 Python 분석 결과를 텍스트와 차트로 연결했습니다."],
+      ["관심종목", "JWT 인증과 SQLite를 이용해 관심종목을 계정별로 저장하고 동기화했습니다."],
+      ["팀 협업", "팀원별 목표와 가용 시간을 확인해 역할을 정했습니다. 매주 막힌 지점을 공유하며 기능별 작업 범위와 통합 일정을 조율했습니다."],
+    ],
+    outcomes: [
+      ["탐색 가능한 종목", "약 2,400개"],
+      ["산학실전캡스톤", "최우수상"],
+    ],
+    screenshots: [
+      { label: "종목 분석", src: "/projects/koscom.jpeg", caption: "관심종목과 선택한 종목의 가격 차트", width: 1600, height: 953 },
+    ],
     stack: [
-      "Next.js 14",
-      "Zustand",
-      "Chart.js",
-      "react-window",
-      "SQLite",
-      "JWT",
-      "bcrypt",
+      ["화면", ["Next.js 14", "Zustand", "Chart.js", "react-window"]],
+      ["서버", ["SQLite", "JWT", "bcrypt"]],
     ],
-    description:
-      "산학실전캡스톤 · 프론트엔드·백엔드 구현 · Python 분석 결과 연동",
-    bullets: [
-      "프론트엔드와 Next.js API·JWT 인증·관심종목 저장을 구현하고 분석 결과를 화면에 연결했습니다. 팀원들은 Python 기반 RAG 시스템 개발, Figma 화면 기획·디자인과 프론트엔드 일부 구현, 프로젝트 문서 작업을 맡았습니다.",
-      "이전 캡스톤에서 팀원의 참여 조건을 충분히 살피지 못했던 경험을 바탕으로, 각자의 목표와 가용 시간을 확인하고 역할·일정을 함께 정했습니다. 매주 회의에서 진행 상황과 막힌 지점을 공유하고 작업 범위와 통합 시점을 조율했습니다. 팀원들과 자연어 분석·그래프 시각화·백테스팅을 갖춘 서비스를 완성해 산학실전캡스톤 최우수상을 받았습니다.",
-      "팀원이 개발한 Python 분석 결과가 일반 문자열 또는 차트용 JSON과 함께 반환돼 화면에서 일관되게 다루기 어려웠습니다. Next.js API에서 실행 결과를 수신하고 문자열·JSON을 분기·검증한 뒤 Chart.js로 연결해 자연어 분석 결과를 텍스트와 그래프로 확인할 수 있게 했습니다.",
-      "약 2,400개 종목의 기술지표를 한 번에 DOM에 렌더링하면 목록 탐색 비용이 커져, react-window로 보이는 행만 렌더링해 대규모 테이블을 한 화면에서 탐색할 수 있게 했습니다.",
-      "관심종목을 사용자별로 저장하기 위해 Next.js Route Handlers·SQLite에 bcrypt 비밀번호 해싱과 HttpOnly 쿠키 기반 JWT 인증을 구현해 계정별 관심종목 저장·동기화까지 연결했습니다.",
-    ],
-    metrics: [
-      { label: "프론트 저장소 커밋 작성 · 프로젝트 당시", value: "약 94% (227/242)" },
-      { label: "산학실전캡스톤", value: "최우수상" },
-      { label: "종목 목록", value: "약 2,400개" },
-    ],
+    caseHeading: "종목 탐색과 분석 결과",
   },
   {
     id: "capstone-4k-video",
     organization: "전북대학교 · 틸론",
-    role: "산학실전캡스톤 · 화상회의 화면 개발",
-    title: "틸론 산학 WebRTC 프로젝트",
-    summary: "다자간 영상 통화와 화면 공유, 실시간 채팅을 지원하는 웹 화상회의 서비스",
     period: "2024.03 – 2024.06",
+    title: "WebRTC 화상회의",
+    role: "산학실전캡스톤 · 화상회의 화면 개발",
+    description: "여러 참가자가 영상 통화 중 화면을 공유하고 채팅할 수 있는 화상회의 서비스입니다.",
+    contributions: [
+      ["장치 확인", "React의 useEffect에서 getUserMedia()로 카메라 미리보기를 연결하고 장치를 바꿀 때 이전 영상 트랙을 종료했습니다. Web Audio API로 마이크 입력 크기를 표시했습니다."],
+      ["회의 연결", "OpenVidu의 publish()와 subscribe()로 영상과 음성을 주고받았습니다. 스트림이 추가되거나 사라지면 React 상태를 갱신해 참가자별 영상을 표시했습니다."],
+    ],
+    outcomes: [
+      ["프론트엔드 커밋 작성", "70건 / 71건", "병합 커밋 제외"],
+      ["틸론 현장실습 연계", "8주"],
+    ],
     stack: [
-      "React 18",
-      "TypeScript",
-      "OpenVidu",
-    ],
-    description:
-      "산학실전캡스톤의 WebRTC 과제를 바탕으로 틸론의 8주 학부 계절제 현장실습까지 연계",
-    bullets: [
-      "회의 입장 후에야 카메라·마이크 문제를 발견하는 상황을 줄이기 위해 Web Audio API 기반 장치 사전 점검을 구현하고, OpenVidu의 다자간 영상·음성·화면 공유·실시간 채팅까지 하나의 회의 흐름으로 연결했습니다.",
-      "재접속 시 인증과 회의 맥락이 끊기는 문제를 해결하기 위해 Axios interceptor의 JWT 자동 주입·만료 검증과 연결 정보 영속화를 구현해 인증과 회의 정보를 복구할 수 있게 했습니다.",
-    ],
-    metrics: [
-      { label: "FE 소스 비병합 커밋 작성", value: "98.6% (70/71)" },
+      ["화면", ["React 18", "TypeScript"]],
+      ["미디어", ["OpenVidu", "WebRTC", "Web Audio API"]],
     ],
   },
 ];

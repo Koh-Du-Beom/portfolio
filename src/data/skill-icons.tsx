@@ -4,6 +4,10 @@ import {
   SiTypescript,
   SiNextdotjs,
   SiVite,
+  SiMui,
+  SiSqlite,
+  SiWebrtc,
+  SiCloudflareworkers,
   SiJquery,
   SiTailwindcss,
   SiReactquery,
@@ -34,8 +38,12 @@ import {
   SiLinux,
   SiClaude,
   SiOpenai,
+  SiDiscord,
 } from "react-icons/si";
-import { FiActivity, FiCloud, FiDatabase, FiMonitor, FiServer, FiTerminal } from "react-icons/fi";
+import {
+  FiActivity, FiCloud, FiDatabase, FiFileText, FiGrid, FiKey, FiLink, FiLock, FiMic,
+  FiMonitor, FiRadio, FiServer, FiShield, FiSmartphone, FiTerminal, FiVideo,
+} from "react-icons/fi";
 import { FaMasksTheater } from "react-icons/fa6";
 import { GiBearFace } from "react-icons/gi";
 import { HiServer, HiLink } from "react-icons/hi";
@@ -55,6 +63,15 @@ export const categoryIcons: Record<string, ReactNode> = {
 export const skillIcons: Record<string, ReactNode> = {
   // Frontend
   React: <SiReact size={S} color="#61DAFB" />,
+  "React 18": <SiReact size={S} color="#61DAFB" />,
+  "Next.js 14": <SiNextdotjs size={S} />,
+  MUI: <SiMui size={S} color="#2196F3" />,
+  Potree: <FiGrid size={S} color="#58bca7" />,
+  jsPDF: <FiFileText size={S} color="#ef6262" />,
+  "react-window": <FiGrid size={S} color="#61DAFB" />,
+  OpenVidu: <FiVideo size={S} color="#47b5da" />,
+  WebRTC: <SiWebrtc size={S} color="#34bc8c" />,
+  "Web Audio API": <FiMic size={S} color="#b491ff" />,
   TypeScript: <SiTypescript size={S} color="#3178C6" />,
   "Next.js": <SiNextdotjs size={S} color="currentColor" />,
   Vite: <SiVite size={S} color="#646CFF" />,
@@ -76,9 +93,18 @@ export const skillIcons: Record<string, ReactNode> = {
   MySQL: <SiMysql size={S} color="#4479A1" />,
   PostgreSQL: <SiPostgresql size={S} color="#4169E1" />,
   JWT: <SiJsonwebtokens size={S} color="#D63AFF" />,
+  SQLite: <SiSqlite size={S} color="#4fa7d9" />,
+  bcrypt: <FiKey size={S} color="#d68755" />,
+  SSE: <FiRadio size={S} color="#28b6a1" />,
 
   // Infra
   Docker: <SiDocker size={S} color="#2496ED" />,
+  "Docker Compose": <SiDocker size={S} color="#2496ED" />,
+  Workers: <SiCloudflareworkers size={S} color="#F38020" />,
+  VPN: <FiLink size={S} color="#4fa7d9" />,
+  TLS: <FiLock size={S} color="#34bc8c" />,
+  OTP: <FiSmartphone size={S} color="#b491ff" />,
+  AppLocker: <FiShield size={S} color="#4fa7d9" />,
   "GitHub Actions": <SiGithubactions size={S} color="#2088FF" />,
   nginx: <SiNginx size={S} color="#009639" />,
   Cloudflare: <SiCloudflare size={S} color="#F38020" />,
@@ -102,6 +128,7 @@ export const skillIcons: Record<string, ReactNode> = {
   "Claude Code · Multi-Agent Workflow": <SiClaude size={S} color="#D97757" />,
   "Claude Code": <SiClaude size={S} color="#D97757" />,
   Codex: <SiOpenai size={S} />,
+  Discord: <SiDiscord size={S} color="#5865F2" />,
   // SKALA 교육·실습
   Python: <SiPython size={S} color="#3776AB" />,
   SQL: <HiServer size={S} color="#4479A1" />,
@@ -114,5 +141,6 @@ export const skillIcons: Record<string, ReactNode> = {
   Playwright: <FaMasksTheater size={S} color="#45af51" />,
   Prometheus: <SiPrometheus size={S} color="#E6522C" />,
   Loki: <SiGrafana size={S} color="#F46800" />,
+  Alloy: <SiGrafana size={S} color="#f2a53b" />,
   Tempo: <SiGrafana size={S} color="#F46800" />,
 };

@@ -23,8 +23,42 @@
   color: var(--color-zinc-100);
 }
 .header nav { display: flex; align-items: center; margin-left: auto; gap: clamp(17px,2.6vw,48px); }
-.header nav a { padding-block: 12px; font-size: clamp(14px,1vw,18px); letter-spacing: -.025em; }
-.header nav a:hover,.header nav a[aria-current] { color: var(--color-blue-300); }
+.header nav > a, .projectMenu button { padding-block: 12px; font-size: clamp(14px,1vw,18px); letter-spacing: -.025em; }
+.header nav a:hover, .header nav a[aria-current],
+.projectMenu button:is(:hover,[data-current=true],[aria-expanded=true]) { color: var(--color-blue-300); }
+.projectMenu { position: relative; }
+.projectMenu button { display: flex; align-items: center; gap: .25em; cursor: pointer; }
+.projectMenu button svg { transition: rotate .18s; }
+.projectMenu button[aria-expanded=true] svg { rotate: 180deg; }
+.projectLinks {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  min-width: 172px;
+  padding: 6px;
+  border: 1px solid #91a4c33d;
+  border-radius: 14px;
+  background: #0d1422;
+  box-shadow: 0 12px 32px #0003;
+  animation: dropdown .18s ease-out;
+}
+.projectLinks a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+}
+.projectLinks svg { font-size: 16px; }
+.projectLinks a[aria-current] { background: #729ce01a; }
+.projectLinks a:is(:hover,:focus-visible) { background: #729ce02b; outline-offset: -2px; }
+:global(html[data-theme=light]) .projectLinks { background: #fff; box-shadow: 0 10px 30px #17243d1c; }
+@keyframes dropdown { from { opacity: 0; transform: translateY(-6px); } }
 
 .home {
   display: grid;
@@ -44,8 +78,13 @@
   pointer-events: none;
 }
 
-.loading { position: relative; z-index: 10; transition: opacity .42s, visibility .42s; }
-.root:not([data-scene=loading]) .loading, .root:has(:focus-visible,:target) .loading { opacity: 0; visibility: hidden; }
+.loading { position: relative; z-index: 10; transition: opacity .26s .16s, visibility .42s; }
+.root:not([data-scene=loading]) .loading, .root:has(:focus-visible,:target) .loading {
+  --finish-loading: running;
+  --orbit-motion: paused;
+  opacity: 0;
+  visibility: hidden;
+}
 
 .intro { position: relative; z-index: 1; margin-left: 15%; }
 .root[data-scene=ready] .intro { animation: arrive .7s both; }
@@ -62,6 +101,30 @@
   color: transparent;
 }
 .summary { width: min(98%,23em); font-size: clamp(16px,1.32vw,25px); line-height: 1.75; letter-spacing: -.026em; color: var(--color-zinc-300); text-wrap: pretty; }
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  text-align: left;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.intro .suggestion {
+  position: absolute;
+  top: calc(100% + 3dvh);
+  border-top: 1px solid #889abc45;
+  padding-top: 14px;
+  width: min(100%,310px);
+}
+.suggestion [data-logo] { width: 34px; height: 34px; flex: none; }
+.suggestion small { display: block; font-size: 12px; color: var(--color-blue-300); }
+.suggestion strong { font-size: 15px; }
+.suggestion > svg { font-size: 19px; flex: none; color: var(--color-blue-300); }
+.suggestion > svg:last-child { margin-left: auto; transition: translate .2s; }
+.suggestion:is(:hover,:focus-visible) strong { color: var(--color-blue-300); }
+.suggestion:is(:hover,:focus-visible) > svg:last-child { translate: 4px; }
 .controls,.scroll {
   position: absolute;
   bottom: 5dvh;
@@ -89,7 +152,12 @@
   cursor: grab;
 }
 .scene:active { cursor: grabbing; }
-.scene canvas { width: 100%; height: 100%; display: block; mask-image: linear-gradient(90deg,#0003 12%,#0005 32%,black 51%); }
+.scene canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / calc(.2 + var(--approach,0))) 12%, rgb(0 0 0 / calc(.33 + var(--approach,0))) 32%, black 51%);
+}
 .pin {
   --size: clamp(48px,min(5.2vw,8.6dvh),90px);
   position: absolute;
@@ -148,14 +216,46 @@
 .label strong { display: flex; gap: .4em; align-items: center; justify-content: space-between; font-weight: 700; font-size: 18px; line-height: 1.32; margin: 4px 0 6px; }
 .label span { color: #d4e2f4; font-size: 14px; line-height: 1.55; display: block; }
 .scene:not([data-dragging],[data-turning]) {
-  .pin:is([data-preview=true],:focus-visible) { z-index: 2; }
-  .pin:is([data-preview=true],:focus-visible) .label { pointer-events: auto; opacity: 1; transform: none; }
+  .pin[data-preview=true] { z-index: 2; }
+  .pin[data-preview=true] .label { pointer-events: auto; opacity: 1; transform: none; }
   @media (hover: hover) {
-    .pin:hover { z-index: 3; }
-    .pin:hover .label { pointer-events: auto; opacity: 1; transform: none; }
+    .pin:is(:hover,:focus-visible) { z-index: 3; }
+    .pin:is(:hover,:focus-visible) .label { pointer-events: auto; opacity: 1; transform: none; }
     .pin:hover .logo { transform: scale(1.12); box-shadow: 0 0 0 5px #70c9ff88,0 0 0 6px #e4f6ff,0 0 32px #379dff; }
   }
 }
+.visited {
+  position: absolute;
+  left: -3px;
+  bottom: -3px;
+  width: clamp(17px,1.5vw,24px);
+  height: auto;
+  padding: 2px;
+  border-radius: 50%;
+  border: 2px solid #10213d;
+  background: #a3dcff;
+  color: #081933;
+  stroke-width: 3;
+}
+.intro, .controls, .scroll, .pin, .root .header { transition: filter .34s; }
+.root:has(.scene[data-approach]) .header { filter: opacity(0); pointer-events: none; }
+.home:is([data-landing],:has(.scene[data-approach])) {
+  pointer-events: none;
+  .intro, .controls, .scroll, .pin:not([aria-current]) { filter: opacity(0); }
+  .pin .label, .visited { display: none; }
+  .pin[aria-current] .logo { transform: scale(calc(1.12 + .46 * var(--approach,0))); }
+}
+.home[data-landing] {
+  .pin[aria-current]::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 2px solid #cdebff;
+    border-radius: 50%;
+    animation: locate .85s ease-out both;
+  }
+}
+@keyframes locate { from { scale: .8; } to { scale: 1.8; opacity: 0; } }
 .root[data-scene=fallback] {
   .home { height: auto; min-height: 100dvh; padding-block: max(84px,12dvh); row-gap: 4dvh; }
   .home::after { display: none; }
@@ -164,6 +264,7 @@
   .label::after, .label small, .label span { display: none; }
   .pin { position: relative; inset: auto; display: flex; align-items: center; gap: 18px; width: 100%; height: auto; min-height: clamp(46px,6.5dvh,60px); color: inherit; border-radius: 8px; }
   .pin .logo { width: 38px; height: 38px; flex-shrink: 0; box-shadow: none; }
+  .visited { left: 0; bottom: 0; }
   .pin .label { position: static; width: 100%; padding: 0; transform: none; opacity: 1; background: none; border: none; box-shadow: none; }
   .label strong { font-size: clamp(14px,1.25vw,19px); margin: 0; }
 }
@@ -187,7 +288,12 @@
   .controls span { display: none; }
   .scroll { left: 7vw; }
   .scene { position: relative; align-self: stretch; }
-  .scene canvas { mask-image: linear-gradient(transparent,black 14%); }
+  .scene canvas {
+    position: absolute;
+    bottom: -8dvh;
+    height: 100dvh;
+    mask-image: linear-gradient(rgb(0 0 0 / var(--approach,0)) 33%, black 46%);
+  }
   .pin { --size: clamp(44px,12vw,72px); }
   .label { padding: 12px 15px; }
   .label strong { font-size: 16px; }
@@ -196,10 +302,18 @@
 @media (max-width: 680px) {
   .header { --header-height: 66px; padding-inline: 4.8vw calc(4.8vw - 8px); gap: 6px; }
   .header nav { gap: 3.2vw; }
-  .header nav a { font-size: clamp(11px,3.2vw,14px); }
+  .header nav > a, .projectMenu button { font-size: clamp(11px,3.2vw,14px); }
+  .projectLinks { left: auto; right: 0; translate: none; }
   .header > a { font-size: 14px; gap: 5px; }
-  .header > a svg { width: 17px; }
+  .header > a img { width: 26px; height: auto; }
   .header > button { width: 32px; }
+  .suggestion { gap: 8px; }
+  .suggestion strong { font-size: 14px; }
+  .suggestion [data-logo] { width: 30px; height: 30px; }
+}
+@media (max-aspect-ratio: 1/1), (max-height: 560px) {
+  .intro:has(.suggestion) .summary { display: none; }
+  .intro .suggestion { position: static; padding-top: 0; border-top: none; }
 }
 @media (max-height: 540px) and (min-aspect-ratio: 1/1) {
   .header { --header-height: 52px; }
@@ -222,5 +336,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .controls .play { display: none; }
-  .loading, .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
+  .loading, .home *, .home *::before, .home *::after, .projectLinks, .projectMenu button svg { animation: none !important; transition: none !important; }
 }

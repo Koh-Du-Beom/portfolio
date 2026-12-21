@@ -4,35 +4,88 @@
   z-index: 10;
   display: grid;
   place-items: center;
-  background: #05080f;
+  align-content: center;
+  gap: 22px;
+  background: radial-gradient(ellipse 290px 210px at 50% calc(50% - 40px), #246fff1c, transparent), #05080f;
   color: #84ccff;
   pointer-events: none;
 }
-:global(html[data-theme=light]) .screen { background: #f6f8fd; color: #216bc4; }
-.orbit {
-  position: relative;
-  width: 44px;
-  height: 44px;
+:global(html[data-theme=light]) .screen { background-color: #f6f8fd; color: #216bc4; }
+.screen::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 40px);
+  width: 2px;
+  height: 2px;
   border-radius: 50%;
+  box-shadow: -83px -13px, -103px 19px 0 -.3px, -42px -46px, -23px 39px 0 -.4px,
+              64px 22px, 24px -53px 0 -.25px, 101px -26px, 83px -8px 0 -.5px;
+  opacity: .45;
+  animation: stars 2.6s ease-in-out infinite;
+}
+.title {
+  color: var(--color-zinc-100);
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.orbit {
+  --tilt: rotate(-18deg) rotateX(69deg);
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  transform-style: preserve-3d;
   background: radial-gradient(circle at 30% 24%,#bcecff,#2878f5 30%,#072357 70%);
   box-shadow: inset 0 0 2px white,0 0 36px #2676ff70;
+  animation: float 2.6s ease-in-out infinite;
 }
 .orbit::before, .orbit::after {
   content: "";
   position: absolute;
-  inset: -22px;
   border-radius: 50%;
-  transform: rotate(-18deg) scaleY(.24);
-  border: 1px solid;
+}
+.orbit::before {
+  inset: -26px;
+  transform: var(--tilt);
+  border: 2px solid color-mix(in srgb, currentColor 65%, transparent);
 }
 .orbit::after {
-  border: none;
-  background: radial-gradient(circle at 95% 50%,currentColor 4%,transparent 6%);
-  animation: circle 1.3s linear infinite;
+  inset: 23px;
+  background: #f0fbff;
+  box-shadow: 0 0 4px currentColor, 0 0 10px 2px currentColor;
+  transform: var(--tilt) rotate(0turn) translateX(52px) rotate(0turn) rotateX(-69deg);
+  animation: circle 1.6s linear infinite;
 }
-@keyframes circle { to { transform: rotate(-18deg) scaleY(.24) rotate(1turn); } }
+.screen::before, .orbit, .orbit::after { animation-play-state: var(--orbit-motion, running); }
+.track {
+  width: min(54vw, 216px);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.track::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2466e8, #419dff 58%, currentColor 95%, #d6faff);
+  box-shadow: 0 0 6px 1px currentColor;
+  /* Finish from the current position when the first frame or fallback is ready. */
+  animation: advance 3.5s cubic-bezier(.08,.54,.12,1) forwards,
+             finish .23s ease-out forwards var(--finish-loading, paused);
+}
+@keyframes advance { from { transform: translateX(-100%); } to { transform: translateX(-8%); } }
+@keyframes finish { to { transform: translateX(0); } }
+@keyframes stars { 50% { opacity: .8; scale: 1.12; } }
+@keyframes float { 50% { translate: 0 -5px; } }
+@keyframes circle {
+  to { transform: var(--tilt) rotate(1turn) translateX(52px) rotate(-1turn) rotateX(-69deg); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .orbit::after { animation: none; }
+  .screen::before, .orbit, .orbit::after { animation: none; }
+  .track { display: none; }
 }
 @media (scripting: none) {
   .screen { display: none; }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type CSSProperties, useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { motion, useReducedMotion } from "framer-motion";
@@ -17,6 +18,7 @@ export interface Entry {
   text: string;
   tools?: string[];
   examples: Example[];
+  link?: { name: string; icon: string; title: string; href: string };
 }
 
 export default function Explorer({ heading, entries }: { heading: string; entries: Entry[] }) {
@@ -79,6 +81,14 @@ export default function Explorer({ heading, entries }: { heading: string; entrie
                 <strong>{title}</strong><FiArrowUpRight aria-hidden />
               </button>
             ))}
+            {entry.link && (
+              <Link href={entry.link.href}
+                style={{ animationDelay: 80 + entry.examples.length * 55 + "ms" }}>
+                <span data-logo={entry.link.icon} aria-hidden>{skillIcons[entry.link.icon]}</span>
+                <small>{entry.link.name}</small>
+                <strong>{entry.link.title}</strong><FiArrowUpRight aria-hidden />
+              </Link>
+            )}
           </div>
         </div>
       </motion.div>

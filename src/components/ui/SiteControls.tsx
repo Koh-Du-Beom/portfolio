@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
@@ -11,12 +12,11 @@ export function Signature({ home = false }: { home?: boolean }) {
       className="inline-flex items-center gap-2.5 text-base tracking-tight hover:text-blue-400"
       aria-label="고두범 포트폴리오 홈"
     >
-      <svg width="23" height="23" viewBox="0 0 44 42" fill="none" stroke="currentColor"
-        strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-        <path d="M22 1 43 40H1Z M1 40 22 26 43 40M22 26V1" />
-        <path fill="currentColor" opacity=".19" d="M22 1V26L43 40Z" />
-      </svg>
-      <strong>고두범</strong>
+      <Image src="/brand-mark.svg" alt="" width={36} height={36} loading="eager" />
+      <span className="flex flex-col gap-1 leading-none">
+        <strong>고두범</strong>
+        <span lang="en" className="text-[9px] tracking-[0.16em] text-blue-300 max-[360px]:tracking-normal">PORTFOLIO</span>
+      </span>
     </Link>
   );
 }

@@ -1,326 +1,350 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { animate, useReducedMotion } from "framer-motion";
-import { FiArrowLeft, FiArrowRight, FiFileText, FiRotateCcw, FiX } from "react-icons/fi";
+import { type CSSProperties, type PointerEvent, type ReactNode, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { usePresence, useReducedMotion } from "framer-motion";
+import {
+  FiArrowLeft, FiArrowUpRight, FiChevronDown, FiMaximize2, FiPause, FiPlay, FiX,
+} from "react-icons/fi";
+import ProjectLogo from "@/components/home/ProjectLogo";
 import type { Project } from "@/data/projects";
-import { presentations, type Presentation } from "@/data/presentations";
-import { troubleshooting, type ProjectCase } from "@/data/troubleshooting";
-import ProjectArt from "./ProjectArt";
+import { presentations } from "@/data/presentations";
+import { skillIcons } from "@/data/skill-icons";
+import { troubleshooting } from "@/data/troubleshooting";
+import ProjectArt, { Measurement } from "./ProjectArt";
 import styles from "./ProjectModal.module.css";
 
 interface ProjectModalProps {
   project: Project;
   onClose: () => void;
   initialCase?: string;
+  children?: ReactNode;
 }
 
-function Result({ story, project }: { story: Presentation; project: Project }) {
-  const digits = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  const { value, unit, note, comparison, result } = story;
-  const diagram = project.id === "korea-slope" ? project.screenshots?.[2] : undefined;
-  const approximate = ["skala", "capstone", "korea-slope"].includes(project.id);
+function Delegation() {
+  return (
+    <div className={styles.delegation}>
+      <strong>Claude Opus</strong>
+      <p>협회 정책과 API 명세를 검토하고 변경 범위 결정</p>
+      <dl>
+        {[
+          ["구조 설계", "Opus", "기능 경계와 수정 파일 지정"],
+          ["API 연동", "Sonnet", "응답 타입과 조회 훅 작성"],
+          ["UI 구현", "Sonnet", "사용자 입력과 화면 상태 처리"],
+          ["상태 관리", "Sonnet", "공유 값과 초기화 시점 결정"],
+          ["품질 검수", "Haiku", "모듈 참조 확인과 타입 검사 요약"],
+        ].map(([role, model, task]) => (
+          <div key={role}><dt>{role}</dt><dd>{model}</dd><dd>{task}</dd></div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+function Gallery({ project, initialCase }: Pick<ProjectModalProps, "project" | "initialCase">) {
+  const shots = project.screenshots ?? [];
+  const measurement = project.id === "dpre-front";
+  const delegation = project.id === "korea-slope";
+  const count = shots.length + (measurement || delegation ? 1 : 0);
+  const [index, setIndex] = useState(() => {
+    if (!initialCase) return 0;
+    if (measurement && initialCase === "measurement") return shots.length;
+    if (delegation && initialCase === "roles") return shots.length;
+    return Math.max(0, shots.findIndex(shot => shot.caseId === initialCase));
+  });
+  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const dragged = useRef(false);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const gallery = useRef<HTMLElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const reduced = useReducedMotion();
+  const [playing, setPlaying] = useState(!initialCase && !reduced);
+  const [hovered, setHovered] = useState(false);
+  const rotating = count > 1 && playing && !hovered && !expanded;
+  const shot = shots[index];
+  const duration = shot?.src.endsWith(".gif") ? 16000 : 6000;
+  const labelAt = (i: number) => shots[i]?.label ?? (measurement ? "거리 측정 예시" : "AI 역할 분담");
+  const caption = shot?.caption ?? (measurement
+    ? "측정점을 좌우로 끌거나 방향키로 옮겨 보세요."
+    : "Claude Code에 역할별로 작업을 맡긴 예시");
 
   useEffect(() => {
-    if (reduce) return;
-    const counter = animate(0, value, {
-      duration: 1.15, ease: [.18, .84, .27, 1],
-      onUpdate(n) {
-        if (digits.current) digits.current.textContent = Math.round(n).toLocaleString("ko-KR");
-      },
-    });
-    return () => counter.stop();
-  }, [value, reduce]);
+    if (!rotating) return;
+    const timer = window.setTimeout(() => setIndex((index + 1) % count), duration);
+    return () => window.clearTimeout(timer);
+  }, [rotating, count, index, duration]);
 
-  return (
-    <div className={styles.outcome}>
-      <div className={styles.result}>
-        <h3>{result}</h3>
-        <strong aria-label={(approximate ? "약 " : "") + value + unit}>
-          {approximate && <small>약</small>}
-          <span ref={digits} aria-hidden>{value.toLocaleString("ko-KR")}</span>{unit}
-        </strong>
-        <p>{note}</p>
-        {project.links?.map(({ label, href }) => (
-          <a key={href} target="_blank" rel="noreferrer" href={href}>{label} ↗</a>
-        ))}
-      </div>
-      {diagram ? (
-        <a href={diagram.src} target="_blank" rel="noreferrer" className={styles.diagram}>
-          <Image src={diagram.src} alt={diagram.caption} width={diagram.width} height={diagram.height}
-            sizes="(max-width: 760px) 88vw, 46vw" />
-          <span>작업 흐름 원본 보기 ↗</span>
-        </a>
-      ) : comparison ? (
-        <div className={styles.comparison}>
-          <div>{comparison[0]}<i /></div>
-          <div>{comparison[1]}<i style={{ width: comparison[2] * 100 + "%" }} /></div>
-        </div>
-      ) : project.id === "dpre-front" ? (
-        <div className={styles.reports} aria-hidden>
-          {Array.from({ length: value }, (_, i) => (
-            <span key={i} style={{ "--i": i } as CSSProperties}><b>PDF</b><i /><i /><i /><i /></span>
-          ))}
-        </div>
-      ) : (
-        <div className={styles.burst} aria-hidden>
-          {Array.from({ length: 54 }, (_, i) => (
-            <i key={i} style={{ "--i": i } as CSSProperties} />
-          ))}
-        </div>
+  useLayoutEffect(() => {
+    if (expanded) viewer.current?.showModal();
+  }, [expanded]);
+
+  function select(next: number) {
+    setPlaying(false);
+    setIndex(next);
+  }
+
+  function endDrag(e: PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    if (start?.id !== e.pointerId) return;
+    drag.current = null;
+    e.currentTarget.style.removeProperty("translate");
+    if (e.type === "pointercancel") return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) select((index - Math.sign(dx) + count) % count);
+  }
+
+  if (!count) return <div className={styles.illustration}><ProjectArt project={project} /></div>;
+
+  const renderGallery = (large: boolean) => (
+    <figure ref={large ? undefined : gallery} className={styles.gallery}
+      aria-label={count > 1 ? "프로젝트 자료, 좌우로 밀거나 방향키로 넘기기" : "프로젝트 자료"}
+      tabIndex={count > 1 ? 0 : -1}
+      onKeyDown={e => {
+        if (count < 2 || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        const next = (index + (e.key === "ArrowRight" ? 1 : -1) + count) % count;
+        const dots = (e.target as Element).closest('[role="group"]');
+        if (dots) dots.querySelectorAll("button")[next].focus({ preventScroll: true });
+        else e.currentTarget.focus({ preventScroll: true });
+        select(next);
+      }}>
+      {large && (
+        <button className={styles.closeViewer} aria-label="확대 보기 닫기" onClick={() => viewer.current?.close()}>
+          <FiX aria-hidden />
+        </button>
       )}
-    </div>
-  );
-}
-
-function Walkthrough({ project, story }: { project: Project; story: Presentation }) {
-  const [step, setStep] = useState(project.id === "dpre-front" ? 2 : 0);
-  return (
-    <div className={styles.walkthrough}>
-      <div className={styles.copy}>
-        <p className={styles.eyebrow}>{story.name}</p>
-        <h3 className={styles.subtitle}>{story.process}</h3>
-        <div className={styles.options} role="group" aria-label={story.process}>
-          {story.steps.map(([label], i) => (
-            <button key={label} aria-pressed={step === i} onClick={() => setStep(i)}>{label}</button>
-          ))}
+      <div className={styles.frame}
+        onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setPlaying(false)}>
+        <div className={styles.slide} key={index}
+          onPointerDown={e => {
+            if (count < 2 || !e.isPrimary || e.button !== 0) return;
+            if ((e.target as Element).closest('[role="slider"]')) return;
+            dragged.current = false;
+            drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+            (e.target as Element).setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={e => {
+            if (drag.current?.id !== e.pointerId) return;
+            const dx = e.clientX - drag.current.x;
+            if (Math.abs(dx) > 6) dragged.current = true;
+            if (dragged.current) e.currentTarget.style.translate = dx * .4 + "px";
+          }}
+          onPointerUp={endDrag} onPointerCancel={endDrag}>
+          {shot ? (
+            <button className={styles.photo} aria-haspopup={large ? undefined : "dialog"}
+              aria-label={large ? "사진 축소" : labelAt(index) + " 크게 보기"}
+              onClick={e => {
+                if (dragged.current && e.detail > 0) return;
+                if (large) viewer.current?.close();
+                else { setPlaying(false); setExpanded(true); }
+              }}>
+              <Image src={shot.src} alt={caption} width={shot.width} height={shot.height} draggable={false}
+                loading="eager" unoptimized={large || shot.src.endsWith(".gif")}
+                sizes="(max-width: 880px) 92vw, (max-width: 1300px) 45vw, 560px" />
+              {!large && <FiMaximize2 aria-hidden />}
+            </button>
+          ) : measurement ? <Measurement /> : <Delegation />}
         </div>
-        <p className={styles.explanation} key={step} aria-live="polite">{story.steps[step][1]}</p>
       </div>
-      <div className={styles.figure}>
-        <ProjectArt project={project} step={step} />
-      </div>
-    </div>
+      <figcaption>
+        {count > 1 ? (
+          <>
+            <span aria-live={rotating ? "off" : "polite"} aria-atomic="true">
+              <strong>{labelAt(index)}</strong>
+              <span className="sr-only"> {count}장 중 {index + 1}번째</span>
+              <small>{caption}</small>
+            </span>
+            <span className={styles.dots} role="group" aria-label="자료 선택">
+              {Array.from({ length: count }, (_, i) => (
+                <button key={i} aria-label={`${i + 1}번째 자료, ${labelAt(i)}`} title={labelAt(i)}
+                  aria-current={i === index ? "true" : undefined} onClick={() => select(i)} />
+              ))}
+            </span>
+            {!large && (
+              <button className={styles.play} aria-label={playing ? "자동 전환 일시 정지" : "자동 전환 시작"}
+                onClick={() => setPlaying(!playing)}>
+                {playing ? <FiPause aria-hidden /> : <FiPlay aria-hidden />}
+              </button>
+            )}
+          </>
+        ) : caption}
+      </figcaption>
+    </figure>
+  );
+
+  return (
+    <>
+      {renderGallery(false)}
+      <dialog ref={viewer} className={styles.viewer} aria-label="프로젝트 자료 확대 보기"
+        onCancel={e => e.stopPropagation()}
+        onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
+        onClose={() => {
+          setExpanded(false);
+          gallery.current?.focus({ preventScroll: true });
+        }}>
+        {expanded && renderGallery(true)}
+      </dialog>
+    </>
   );
 }
 
-function Cover({ project, story }: { project: Project; story: Presentation }) {
-  return (
-    <div className={styles.layout}>
-      <div className={styles.copy}>
-        <p className={styles.eyebrow}>{story.topic}</p>
-        <h3 data-long={story.name.length > 8 || /[가-힣]/.test(story.name)}>
-          {project.id === "korea-slope" ? <>한국급경사지<wbr />안전협회</> : story.name}
-        </h3>
-        <p className={styles.explanation}>{story.headline}</p>
-        <p className={styles.role}>{project.role}</p>
-      </div>
-      <div className={styles.figure}>
-        <ProjectArt project={project} />
-      </div>
-    </div>
-  );
-}
+export default function ProjectModal({ project, onClose, initialCase, children }: ProjectModalProps) {
+  const [present, safeToRemove] = usePresence();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const reader = useRef<HTMLDivElement>(null);
+  const target = useRef<HTMLElement>(null);
+  const cases = troubleshooting[project.id] ?? [];
+  const selected = cases.find(item => item.id === initialCase);
+  useLayoutEffect(() => {
+    const modal = dialog.current!;
+    const pin = document.querySelector<HTMLElement>(`#home [data-approach] [data-pin="${project.id}"] [data-logo]`);
+    let bounds: ResizeObserver | undefined;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (pin) modal.dataset.landing = "pending";
+    modal.showModal();
+    if (pin) {
+      const logo = modal.querySelector<HTMLElement>("header [data-logo]")!;
+      // Keep both ends of the animation aligned across resizes and orientation changes.
+      const align = () => {
+        const from = pin.getBoundingClientRect();
+        const panel = modal.getBoundingClientRect();
+        const x = from.left + from.width / 2 - panel.left;
+        const y = from.top + from.height / 2 - panel.top;
+        const radius = Math.hypot(Math.max(x, panel.width - x), Math.max(y, panel.height - y));
+        modal.style.setProperty("--origin", `${x}px ${y}px`);
+        modal.style.setProperty("--radius", `${from.width / 2}px`);
+        modal.style.setProperty("--full-radius", `${radius}px`);
+        modal.style.setProperty("--pin-x", `${x - modal.clientLeft - logo.offsetLeft - logo.offsetWidth / 2}px`);
+        modal.style.setProperty("--pin-y", `${y - modal.clientTop - logo.offsetTop - logo.offsetHeight / 2}px`);
+        modal.style.setProperty("--pin-scale", String(from.width / logo.offsetWidth));
+      };
+      align();
+      bounds = new ResizeObserver(align);
+      bounds.observe(modal);
+      bounds.observe(pin);
+    }
+    const region = reader.current!;
+    (target.current ?? region.querySelector("figure") ?? region).focus({ preventScroll: true });
+    target.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    return () => {
+      bounds?.disconnect();
+      modal.close();
+      document.body.style.overflow = overflow;
+    };
+  }, [project.id]);
 
-function Troubleshooting({ item, project, number }: { item: ProjectCase; project: Project; number: number }) {
-  return (
-    <div className={styles.case}>
-      <div className={styles.caseText}>
-        <span className={styles.eyebrow}>트러블슈팅　0{number}</span>
-        <h3>{item.title}</h3>
-        <dl>
-          <div><dt>문제</dt><dd>{item.problem}</dd></div>
-          <div><dt>해결</dt><dd>{item.change}</dd></div>
-          <div><dt>결과</dt><dd>{item.result}</dd></div>
-        </dl>
-      </div>
-      <div className={styles.caseArt}>
-        {item.visual === "screen" ? (
-          <ProjectArt project={project} />
-        ) : item.visual === "storage" ? (
-          <div className={styles.comparison}>
-            <div>NCP　월 약 100만 원<i /></div>
-            <div>R2　월 약 40만 원<i style={{ width: "40%" }} /></div>
-          </div>
-        ) : (
-          <div className={styles.beforeAfter}>
-            <span>{item.before}</span>
-            <FiArrowRight aria-hidden />
-            <strong>{item.after}</strong>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
+  // Start once the dialog's final layout and focus have settled.
+  useEffect(() => {
+    const modal = dialog.current!;
+    if (modal.dataset.landing === "pending") modal.dataset.landing = "ready";
+  }, [project.id]);
 
-function Notes({ project }: { project: Project }) {
+  // Keep the native dialog open (and the globe still) until the logo reaches its pin.
+  const finishExit = useEffectEvent(() => safeToRemove?.());
+  useLayoutEffect(() => {
+    if (present) return;
+    const modal = dialog.current!;
+    const names = [styles.unfold, styles.dock, styles.shade];
+    const animations = modal.getAnimations({ subtree: true }).filter(animation =>
+      animation instanceof CSSAnimation && names.includes(animation.animationName)
+    );
+    for (const animation of animations) animation.reverse();
+    Promise.allSettled(animations.map(animation => animation.finished)).then(finishExit);
+    return () => {
+      // Forward can restore the same project before Back has finished.
+      if (modal.open) for (const animation of animations) animation.reverse();
+    };
+  }, [present]);
+
   return (
-    <article className={styles.notes} aria-label="작업 기록" tabIndex={0}>
-      <div>
-        <span className="text-sm text-zinc-400">{project.organization}　{project.period}</span>
-        <h3 className="mt-4 text-2xl font-bold tracking-tight">{project.title}</h3>
-        <p className="mt-3 leading-relaxed text-zinc-200">{project.description}</p>
-        <p className="mt-4 text-sm leading-6 text-zinc-400">{project.stack.join(" · ")}</p>
+    <dialog ref={dialog} className={styles.modal} aria-labelledby="project-title" inert={!present}
+      style={{ "--tint": presentations[project.id].color } as CSSProperties}
+      onCancel={event => { event.preventDefault(); if (present) onClose(); }}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+      <header className={styles.toolbar}>
+        <ProjectLogo id={project.id} />
+        <div>
+          <h2 id="project-title">{project.title}</h2>
+          <p>{project.organization} <span>{project.period}</span></p>
+        </div>
         {project.links && (
-          <nav aria-label="프로젝트 링크" className="mt-5 flex flex-wrap gap-5 text-sm">
+          <nav aria-label="프로젝트 링크" className={styles.links}>
             {project.links.map(({ label, href }) => (
-              <a key={href} href={href} target="_blank" rel="noreferrer" className="text-blue-400 hover:underline">
-                {label} ↗
-              </a>
+              <a key={href} target="_blank" rel="noreferrer" href={href}>{label}<FiArrowUpRight aria-hidden /></a>
             ))}
           </nav>
         )}
-        {project.metrics && (
-          <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4 border-y border-zinc-800 py-5">
-            {project.metrics.map(({ label, value }) => (
-              <div key={label}>
-                <dt className="text-xs text-zinc-400">{label}</dt>
-                <dd className="mt-1 text-lg font-bold">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <ul className="mt-7 list-disc space-y-4 pl-4 text-[15px] leading-7 text-zinc-200 marker:text-blue-400">
-          {project.bullets.map((bullet) => <li key={bullet} className="pl-1">{bullet}</li>)}
-        </ul>
-        {project.screenshots?.map((shot) => (
-          <figure key={shot.src} className="mt-8">
-            <a href={shot.src} target="_blank" rel="noreferrer" aria-label={`${shot.caption} 원본 보기`}>
-              <Image src={shot.src} alt={shot.caption} width={shot.width} height={shot.height}
-                sizes="(max-width: 768px) 90vw, 688px" className="h-auto w-full rounded-md border border-zinc-800" />
-            </a>
-            <figcaption className="mt-2 text-xs text-zinc-400">{shot.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </article>
-  );
-}
-
-export default function ProjectModal({ project, onClose, initialCase }: ProjectModalProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const drag = useRef<{ x: number; y: number } | null>(null);
-  const reduce = useReducedMotion();
-  const wheel = useRef({ delta: 0, last: 0, lock: 0 });
-  const cases = troubleshooting[project.id];
-  const [slide, setSlide] = useState(() => {
-    const start = initialCase ? cases.findIndex(item => item.id === initialCase) : -1;
-    return start < 0 ? 0 : start + 2;
-  });
-  const [notes, setNotes] = useState(false);
-  const [backwards, setBackwards] = useState(false);
-  const story = presentations[project.id];
-  const labels = [story.topic, story.process, ...cases.map(item => item.title), story.result];
-  const last = labels.length - 1;
-
-  useEffect(() => {
-    const dialog = ref.current!;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialog.showModal();
-    dialog.focus({ preventScroll: true });
-    return () => {
-      dialog.close();
-      document.body.style.overflow = overflow;
-    };
-  }, []);
-
-  function select(index: number) {
-    if (index < 0 || index > last || slide === index) return;
-    // Keep arrow navigation inside the dialog when a focused control leaves with its slide.
-    ref.current?.focus({ preventScroll: true });
-    setBackwards(index < slide);
-    setSlide(index);
-  }
-
-  return (
-    <dialog
-      ref={ref}
-      aria-label={project.title}
-      style={{ "--tint": story.color } as CSSProperties}
-      className={styles.deck}
-      data-notes={notes}
-      onCancel={e => { e.preventDefault(); if (notes) setNotes(false); else onClose(); }}
-      onKeyDown={e => {
-        if (notes || e.altKey || e.ctrlKey || e.metaKey) return;
-        switch (e.key) {
-          case "ArrowRight": case "ArrowDown": case "PageDown": select(slide + 1); break;
-          case "ArrowLeft": case "ArrowUp": case "PageUp": select(slide - 1); break;
-          case " ":
-            if (e.target !== e.currentTarget) return;
-            select(slide + 1);
-            break;
-          case "Home": select(0); break;
-          case "End": select(last); break;
-          default: return;
-        }
-        e.preventDefault();
-      }}
-      onWheel={e => {
-        if (notes || e.ctrlKey) return;
-        const gesture = wheel.current;
-        if (e.timeStamp - gesture.last > 160) gesture.delta = 0;
-        gesture.last = e.timeStamp;
-        if (e.timeStamp < gesture.lock) return;
-        gesture.delta += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 20 : 1);
-        if (Math.abs(gesture.delta) < 48) return;
-        select(slide + Math.sign(gesture.delta));
-        gesture.lock = e.timeStamp + 760;
-        gesture.delta = 0;
-      }}
-    >
-      <div className={styles.aurora} aria-hidden />
-      <header className={styles.toolbar}>
-        <div><span>{project.organization}</span> {story.name}
-          <small>{project.period}</small>
-        </div>
-        <button className={styles.detailButton} onClick={() => setNotes(!notes)} aria-expanded={notes}>
-          <FiFileText aria-hidden />{notes ? "발표로 돌아가기" : "작업 기록"}
-        </button>
-        <button className={styles.close} onClick={onClose} aria-label="닫기"><FiX size={24} /></button>
+        <button onClick={onClose} aria-label="닫기"><FiX aria-hidden /></button>
       </header>
-      {notes ? <Notes project={project} /> : (
-        <>
-          <div className={styles.screen} data-backwards={backwards} key={slide}
-            onPointerDown={e => {
-              if (!e.isPrimary || e.button !== 0 || (e.target as Element).closest('button,a,[role="slider"]')) return;
-              e.currentTarget.setPointerCapture(e.pointerId);
-              drag.current = { x: e.clientX, y: e.clientY };
-            }}
-            onPointerMove={e => {
-              if (reduce || !drag.current || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-              const offset = e.clientX - drag.current.x;
-              e.currentTarget.style.translate = offset * .5 + "px";
-              e.currentTarget.style.rotate = offset * .011 + "deg";
-            }}
-            onPointerUp={e => {
-              if (!drag.current || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
-              const dx = drag.current.x - e.clientX;
-              const dy = drag.current.y - e.clientY;
-              if (Math.max(Math.abs(dx), Math.abs(dy)) > 48) select(slide + Math.sign(Math.abs(dx) > Math.abs(dy) ? dx : dy));
-            }}
-            onLostPointerCapture={e => {
-              drag.current = null;
-              e.currentTarget.style.translate = "";
-              e.currentTarget.style.rotate = "";
-            }}>
-            {slide === 0 ? <Cover project={project} story={story} /> :
-              slide === 1 ? <Walkthrough project={project} story={story} /> :
-              slide === last ? <Result project={project} story={story} /> :
-              <Troubleshooting project={project} item={cases[slide - 2]} number={slide - 1} />}
+      <div ref={reader} className={styles.reader} tabIndex={0} role="region" aria-label="프로젝트 상세">
+        <div className={styles.layout}>
+          <div className={styles.media}>
+            <Gallery project={project} initialCase={initialCase} />
+            <section className={styles.stack}>
+              <h3>사용 기술</h3>
+              <dl>
+                {project.stack.map(([group, tools]) => (
+                  <div key={group}>
+                    <dt>{group}</dt>
+                    <dd>{tools.map(tool => <span key={tool}>{skillIcons[tool]}{tool}</span>)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </div>
-          <footer className={styles.transport}>
-            <span aria-live="polite">0{slide + 1} <small>/ 0{labels.length}</small>
-              <span className="sr-only">{labels[slide]}</span>
-            </span>
-            <nav className={styles.timeline} aria-label="슬라이드 선택">
-              {labels.map((label, i) => (
-                <button key={label} aria-label={label} title={label} onClick={() => select(i)}
-                  aria-current={i === slide ? "step" : undefined} data-reached={i <= slide} />
-              ))}
-            </nav>
-            <button className={styles.circle} aria-label="이전 장" disabled={slide === 0} onClick={() => select(slide - 1)}>
-              <FiArrowLeft />
-            </button>
-            <button className={styles.circle} aria-label={slide === last ? "처음부터 보기" : "다음 장"}
-              onClick={() => select(slide === last ? 0 : slide + 1)}>
-              {slide === last ? <FiRotateCcw /> : <FiArrowRight />}
-            </button>
-          </footer>
-        </>
+          <article className={styles.overview}>
+            <div className={styles.intro}>
+              <p>{project.role}</p>
+              <p>{project.description}</p>
+            </div>
+            {project.outcomes && (
+              <dl className={styles.outcomes} aria-label="주요 성과">
+                {project.outcomes.map(([label, value, context]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                    {context && <dd>{context}</dd>}
+                  </div>
+                ))}
+              </dl>
+            )}
+            <section className={styles.work}>
+              <h3>주요 기여</h3>
+              <dl>
+                {project.contributions.map(([label, text]) => (
+                  <div key={label}><dt>{label}</dt><dd>{text}</dd></div>
+                ))}
+              </dl>
+            </section>
+            {cases.length > 0 && (
+              <section className={styles.cases}>
+                <h3>{project.caseHeading}</h3>
+                {cases.map((item, i) => (
+                  <details key={item.id} open={selected ? item === selected : i === 0}>
+                    <summary ref={selected === item ? target : undefined}>
+                      {item.title}<FiChevronDown aria-hidden />
+                    </summary>
+                    <dl>
+                      {item.rows.map(([label, text]) => (
+                        <div key={label}><dt>{label}</dt><dd>{text}</dd></div>
+                      ))}
+                    </dl>
+                  </details>
+                ))}
+              </section>
+            )}
+          </article>
+        </div>
+      </div>
+      {children && (
+        <nav className={styles.explore} aria-label="프로젝트 둘러보기">
+          <button type="button" onClick={onClose}><FiArrowLeft aria-hidden /> 행성으로</button>
+          {children}
+        </nav>
       )}
     </dialog>
   );

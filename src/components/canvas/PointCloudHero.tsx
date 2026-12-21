@@ -7,8 +7,9 @@ export type SceneStatus = "loading" | "ready" | "fallback";
 
 export interface StageState {
   paused: boolean;
-  focus?: { index: number };
+  focus?: { index: number; landing?: boolean };
   onSelect: (index: number) => void;
+  onLand: (index: number) => void;
   onPause: () => void;
   onStatus: (status: SceneStatus) => void;
 }

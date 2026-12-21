@@ -139,7 +139,17 @@
 .activities svg { width: 44%; height: 44%; stroke-width: 1.5; }
 .activities strong { display: block; font-size: clamp(15px,1.26vw,22px); }
 .activities small { display: block; font-size: clamp(12px,1vw,17px); color: #c7d6f1; margin-top: .2em; letter-spacing: -.01em; }
-.panel > p { font-size: clamp(16px,1.23vw,23px); line-height: 1.75; margin-top: 3svh; color: var(--color-zinc-300); text-wrap: pretty; }
+.bullets {
+  margin-top: 3svh;
+  padding-left: 1.2em;
+  list-style: disc;
+  color: var(--color-zinc-300);
+  font-size: clamp(16px,1.23vw,23px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.bullets li + li { margin-top: .35em; }
+.bullets li::marker { color: var(--accent); }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.65em; margin-top: 1.6svh; }
 .links button {
   color: var(--color-zinc-100);
@@ -181,7 +191,7 @@
   .activities { --size: clamp(40px,11vw,64px); margin-inline: -12px; }
   .activities strong { font-size: clamp(12px,3.2vw,16px); }
   .activities small { font-size: clamp(11px,2.7vw,14px); text-wrap: balance; }
-  .panel > p { font-size: 15px; margin-top: 17px; }
+  .bullets { font-size: 15px; margin-top: 17px; }
   .links { gap: 0 1.2em; }
 }
 @media (max-width: 480px) {

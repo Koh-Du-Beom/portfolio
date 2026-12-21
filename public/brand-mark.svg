@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#09090B"/>
-  <path d="M32 10 54 50H10L32 10Z" fill="#F4F4F5" fill-opacity=".06"/>
-  <path d="M32 10 10 50H54M32 36 10 50" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 10V36L54 50 32 10Z" fill="#F4F4F5" fill-opacity=".1" stroke="#F4F4F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <radialGradient id="planet" cx="38%" cy="22%" r="80%">
+      <stop stop-color="#d5f5ff"/>
+      <stop offset=".5" stop-color="#398bff"/>
+      <stop offset="1" stop-color="#0c357d"/>
+    </radialGradient>
+    <linearGradient id="ring">
+      <stop stop-color="#4a93fc"/>
+      <stop offset=".5" stop-color="#e0f7ff"/>
+      <stop offset="1" stop-color="#4a93fc"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-22 32 32)" stroke-width="3.5">
+    <path d="M2 32a30 10 0 0 1 60 0" stroke="#4a93fc"/>
+    <circle cx="32" cy="32" r="20" fill="url(#planet)"/>
+    <path d="M2 32a30 10 0 0 0 60 0" stroke="url(#ring)"/>
+  </g>
 </svg>
