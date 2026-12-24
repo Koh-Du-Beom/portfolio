@@ -13,14 +13,14 @@ const highlights = [
   },
   {
     keyword: "제품의 완성을 위해 역할의 경계를 넓혀왔습니다.",
-    desc: "프론트엔드로 시작해 백엔드 API·스토리지·인프라까지 역할을 넓혔고, 협회 업무 시스템에서는 Claude Code를 활용한 개발·검수 환경을 구성했습니다. 현재 SKALA에서 AI·데이터 기반 서비스 개발 역량을 확장하며 News Insight Agent의 화면과 API, 주간 브리핑 발행 기능을 개발하고 있습니다.",
+    desc: "프론트엔드로 시작해 백엔드 API·스토리지·인프라까지 역할을 넓혔고, 협회 업무 시스템에서는 Claude Code를 활용한 개발·검수 환경을 구성했습니다. SKALA에서는 News Insight Agent의 화면과 API, 주간 브리핑 발행 기능을 개발했습니다.",
   },
 ];
 
 const education = [
   {
-    period: "2026.07 ~ 현재",
-    institution: "SK AI Leader Academy (SKALA) · 교육 중",
+    period: "2026.07 ~ 2026.12.18",
+    institution: "SK AI Leader Academy (SKALA)",
     detail: "AI·데이터 처리, RAG·AI Agent, 모델 서빙 및 클라우드 네이티브 실습",
   },
   {
