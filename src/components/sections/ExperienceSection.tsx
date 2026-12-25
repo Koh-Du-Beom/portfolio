@@ -5,27 +5,27 @@ import { motion } from "framer-motion";
 const experiences = [
   {
     title: "[산학실전캡스톤] Tilon",
-    subtitle: "WebRTC 기반 원격 제어 기법 연구",
+    subtitle: "WebRTC 화상회의 · 기기 점검 및 재접속 복구 구현",
     period: "2024.03 ~ 2024.06",
   },
   {
     title: "[하계 계절제 현장실습] Tilon",
-    subtitle: "VDI 인프라 운영 및 WebRTC 기술 연구",
+    subtitle: "VDI 구축 · 인증 연동 및 네트워크 장애 대응",
     period: "2024.06.24 ~ 2024.08.19",
   },
   {
     title: "[산학실전캡스톤] Koscom",
-    subtitle: "데이터 기반 주식투자 포트폴리오 개발",
+    subtitle: "주식 분석 화면 개발 주도 · 인증·관심종목 API 구현",
     period: "2024.09 ~ 2024.12",
   },
   {
     title: "주식회사 디프리",
     period: "2024.12 ~ 2026.07.01",
-    subtitle: "소프트웨어 엔지니어",
+    subtitle: "소프트웨어 엔지니어 · 프론트엔드 전담, 백엔드 API 개발 및 인프라 운영",
   },
   {
     title: "[교육] SK AI Leader Academy",
-    subtitle: "SKALA · AI·데이터 실습 · News Insight Agent 풀스택 개발 · 다국어 상담 서비스 PM",
+    subtitle: "News Insight Agent 화면 설계 전담·풀스택 개발 · 다국어 상담 서비스 PM",
     period: "2026.07.14 ~ 2026.12.18",
   },
 ];
