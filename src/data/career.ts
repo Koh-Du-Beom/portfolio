@@ -16,7 +16,7 @@ export const experiences = [
     bullets: [
       "LangGraph 기반 RAG 에이전트 개발 실습",
       "여신 PM으로 상담 흐름 설계 및 31개 기능 검증",
-      "SKTCH 회원·관리자 화면과 뉴스 검색 API 개발",
+      "SKTCH 화면 설계 전담 및 뉴스 검색 API 개발",
     ],
     work: [
       { id: "skala", name: "여신 · 다국어 병원 상담" },
@@ -35,8 +35,8 @@ export const experiences = [
     ],
     bullets: [
       "dpre.kr 프론트엔드 전담 및 API 공동 개발",
-      "Cloudflare R2로 3D 데이터 이전 및 운영",
-      "협회 전자결재 정책 협의 및 예산 관리 화면 개발",
+      "전송 비용 비교 후 R2로 이전 및 배포 자동화",
+      "협회 프론트엔드 전담 및 예산 집계 기준 조율",
     ],
     work: [
       { id: "dpre-front", name: "비탈면 유지관리" },
@@ -55,7 +55,7 @@ export const experiences = [
       { icon: FiTool, label: "장애 대응", detail: "접속 환경 점검" },
     ],
     bullets: [
-      "Dstation 9.0과 Active Directory 연동",
+      "VDI 구축 및 Dstation 9.0과 Active Directory 연동",
       "네트워크·라이선스·레지스트리 장애 대응",
     ],
     work: [],
@@ -71,8 +71,8 @@ export const experiences = [
       { icon: FiAward, label: "최우수상", detail: "코스콤 연계 과제" },
     ],
     bullets: [
-      "틸론 연계 WebRTC 다자간 통화·화면 공유 구현",
-      "코스콤 주식 분석 화면과 관심종목 API 개발",
+      "틸론 WebRTC 다자간 통화·화면 공유 및 재접속 복구 구현",
+      "코스콤 주식 분석 화면 개발 주도 및 관심종목 API 구현",
       "산학실전캡스톤 최우수상 수상",
     ],
     work: [

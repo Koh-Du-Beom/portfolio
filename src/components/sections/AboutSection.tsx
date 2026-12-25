@@ -24,20 +24,20 @@ export default function AboutSection() {
       </div>
       <div className={styles.story}>
         <h2>Profile</h2>
-        <h3>비즈니스의 요구를 구체화하고, 제품으로 실현합니다.</h3>
+        <h3>협회 실무자와 예산 집계 기준을 정하고 화면에 반영했습니다.</h3>
         <ul>
-          <li>현장 비탈면 촬영부터 3D 분석·측정, 국토교통부·산림청·행정안전부 법정 조사 보고서 작성까지 이어지는 업무 흐름을 디지털 플랫폼으로 구현했습니다.</li>
-          <li>고객 및 현장 실무자의 요구사항을 화면·기능·API 명세로 구체화하고, 개발·검수 과정에 반영했습니다.</li>
+          <li>협회 업무 시스템의 프론트엔드를 전담했습니다. 품의와 결의가 함께 집계되는 문제를 실무자·백엔드 담당자와 검토하고 최종 승인된 결의만 집행액에 반영했습니다.</li>
+          <li>같은 품의를 두 번 처리할 위험을 제기하고, 이미 결의에 연결된 품의는 다시 선택할 수 없게 했습니다.</li>
         </ul>
-        <h3>Zero-base에서 시작해, 운영 가능한 플랫폼을 만들어왔습니다.</h3>
+        <h3>프론트엔드를 전담하며 API 개발과 인프라 운영까지 맡았습니다.</h3>
         <ul>
           <li>비탈면 유지관리 플랫폼 <button aria-haspopup="dialog" onClick={() => openProject("dpre-front")}>dpre.kr</button>의 프론트엔드를 전담하고 백엔드 API 개발부터 인프라 구축·배포·운영까지 맡았습니다.</li>
-          <li>대용량 파일 전송 중단과 이미지 처리 실패에 대비한 복구 기능을 구현하고 스토리지 이전으로 예상 비용을 낮췄습니다.</li>
+          <li>대용량 파일 전송이 끊기면 남은 부분만 이어 올리도록 구현했습니다. GPU 분석 중 화면을 열어 둘 필요가 없도록 메일 알림을 제안하고 구현했습니다.</li>
         </ul>
         <h3>SKALA의 두 팀 프로젝트에서 AI 서비스를 설계하고 연동·검증했습니다.</h3>
         <ul>
-          <li><button aria-haspopup="dialog" onClick={() => openProject("skala")}>다국어 병원 상담 서비스</button>에서는 PM으로 사용자 시나리오와 인수조건을 설계하고 AI 답변 내용과 응답 시간을 검증했습니다.</li>
-          <li><button aria-haspopup="dialog" onClick={() => openProject("news-insight-agent")}>SKTCH</button>에서는 AI 엔지니어와 협업해 기업 뉴스와 미팅 이력에 기반한 분석 결과를 화면과 API에 연동했습니다.</li>
+          <li><button aria-haspopup="dialog" onClick={() => openProject("skala")}>다국어 병원 상담 서비스</button>에서는 PM으로 예시 응답을 활용한 연동 검증을 제안했습니다. AI 개선과 화면·서버 통합을 병행하고 답변 내용과 응답 시간을 검증했습니다.</li>
+          <li><button aria-haspopup="dialog" onClick={() => openProject("news-insight-agent")}>SKTCH</button>에서는 회원·관리자 화면 설계를 전담하고 주간 브리핑 발행 API를 개발했습니다. AI 엔지니어와 협업해 분석 결과와 근거 기사를 한 화면에 연결했습니다.</li>
         </ul>
       </div>
       <dl className={styles.credentials}>
