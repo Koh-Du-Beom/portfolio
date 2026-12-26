@@ -11,7 +11,7 @@ import type { Project } from "@/data/projects";
 import { presentations } from "@/data/presentations";
 import { skillIcons } from "@/data/skill-icons";
 import { troubleshooting } from "@/data/troubleshooting";
-import ProjectArt, { Measurement, type ProjectMedia } from "./ProjectArt";
+import ProjectArt, { type ProjectMedia } from "./ProjectArt";
 import styles from "./ProjectModal.module.css";
 
 interface ProjectModalProps {
@@ -47,12 +47,10 @@ export function Gallery({ project, initialCase, autoPlay = false }: {
   autoPlay?: boolean;
 }) {
   const shots = project.screenshots ?? [];
-  const measurement = project.id === "dpre-front";
   const delegation = project.id === "korea-slope";
-  const count = shots.length + (measurement || delegation ? 1 : 0);
+  const count = shots.length + (delegation ? 1 : 0);
   const [index, setIndex] = useState(() => {
     if (!initialCase) return 0;
-    if (measurement && initialCase === "measurement") return shots.length;
     if (delegation && initialCase === "roles") return shots.length;
     return Math.max(0, shots.findIndex(shot => shot.caseId === initialCase));
   });
@@ -67,10 +65,8 @@ export function Gallery({ project, initialCase, autoPlay = false }: {
   const rotating = count > 1 && playing && !hovered && !expanded;
   const shot = shots[index];
   const duration = shot?.src.endsWith(".gif") ? 16000 : 6000;
-  const labelAt = (i: number) => shots[i]?.label ?? (measurement ? "거리 측정 예시" : "AI 역할 분담");
-  const caption = shot?.caption ?? (measurement
-    ? "측정점을 좌우로 끌거나 방향키로 옮겨 보세요."
-    : "Claude Code에 역할별로 작업을 맡긴 예시");
+  const labelAt = (i: number) => shots[i]?.label ?? "AI 역할 분담";
+  const caption = shot?.caption ?? "Claude Code에 역할별로 작업을 맡긴 예시";
 
   useEffect(() => {
     if (!rotating) return;
@@ -125,7 +121,6 @@ export function Gallery({ project, initialCase, autoPlay = false }: {
         <div className={styles.slide} key={index}
           onPointerDown={e => {
             if (count < 2 || !e.isPrimary || e.button !== 0) return;
-            if ((e.target as Element).closest('[role="slider"]')) return;
             dragged.current = false;
             drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
             (e.target as Element).setPointerCapture(e.pointerId);
@@ -150,7 +145,7 @@ export function Gallery({ project, initialCase, autoPlay = false }: {
                 sizes="(max-width: 880px) 92vw, (max-width: 1300px) 45vw, 560px" />
               {!large && <FiMaximize2 aria-hidden />}
             </button>
-          ) : measurement ? <Measurement /> : <Delegation />}
+          ) : <Delegation />}
         </div>
       </div>
       <figcaption>

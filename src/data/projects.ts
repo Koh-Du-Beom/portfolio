@@ -48,7 +48,7 @@ export const projects: Project[] = [
       ["배포", ["GitHub Actions", "Docker Compose", "nginx"]],
     ],
     screenshots: [
-      { label: "현장 사진", src: "/projects/slope-field-photos.png", width: 1306, height: 779, caption: "촬영 지점에 연결한 현장 사진과 구간별 거리" },
+      { label: "3D 거리 측정", caseId: "measurement", src: "/projects/slope-field-photos.png", width: 1306, height: 779, caption: "점군 위에 표시한 구간별 거리와 촬영 위치별 현장 사진" },
       { label: "조사 평가표", src: "/projects/slope-platform.jpeg", width: 1600, height: 900, caption: "3D 지형을 보면서 작성하는 현장 조사 평가표" },
     ],
     links: [{ label: "dpre.kr", href: "https://dpre.kr/" }],

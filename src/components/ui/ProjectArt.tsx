@@ -1,81 +1,8 @@
 import Image from "next/image";
-import { useId, useMemo, useState } from "react";
+import { useId } from "react";
 import { FiMic } from "react-icons/fi";
 import type { Project } from "@/data/projects";
-import { elevation } from "@/components/home/terrain";
 import styles from "./ProjectArt.module.css";
-
-function coordinate(x: number, z: number) {
-  return [Math.round(340 + x * 288 - 86 * (z - .5)), Math.round(241 + z * 179 - elevation(x, z) * 270)];
-}
-
-const depths = [.57, .48, .72];
-const starts = [-.66, .14, .71];
-
-export function Measurement() {
-  const clip = useId();
-  const profiles = useMemo(() => Array.from({ length: 55 }, (_, row) => (
-    Array.from({ length: 145 }, (_, i) => coordinate(i / 72 - 1, row / 54).join(",")).join(" ")
-  )), []);
-  const [positions, setPositions] = useState(starts);
-  const pins = positions.map((x, i) => coordinate(x, depths[i]));
-  function relocate(index: number, x: number) {
-    setPositions(points => points.map((p, i) => i === index ? Math.max(-.94, Math.min(.94, x)) : p));
-  }
-  // Illustrative terrain. One coordinate unit represents 50 metres on each axis.
-  const length = pins.slice(1).reduce((sum, _, i) => {
-    const x = positions[i], z = depths[i], x2 = positions[i + 1], z2 = depths[i + 1];
-    return sum + Math.hypot(x - x2, z - z2, elevation(x, z) - elevation(x2, z2)) * 50;
-  }, 0);
-  return (
-    <svg viewBox="0 0 680 480" className={styles.measurement} aria-label="연속 거리 측정 예시">
-      <defs>
-        <clipPath id={clip}>
-          <rect width="680" height="480" className={styles.scan} />
-        </clipPath>
-      </defs>
-      <g strokeWidth="1.6" stroke="currentColor" fill="#091835">
-        {profiles.map((points, i) => (
-          <polyline key={i} points={points} strokeOpacity={(.16 + .7 * Math.sin(Math.PI * i / 54)).toFixed(3)} />
-        ))}
-      </g>
-      <g stroke="white" strokeWidth="2.4" strokeDasharray="1 5" strokeLinecap="round" fill="none"
-        clipPath={"url(#" + clip + ")"}>
-        {profiles.map((points, i) => <polyline key={i} points={points} />)}
-      </g>
-      <polyline className={styles.path} points={pins.join(" ")}
-        fill="none" pathLength={1} stroke="white" strokeWidth="3" />
-      {pins.map(([x, y], i) => (
-        <g key={i} transform={"translate(" + x + " " + y + ")"}>
-          <circle r="10" stroke="white" strokeWidth="3" fill="#1267ff" />
-          <circle r="17" className={styles.ping} fill="none" stroke="white" />
-          <text y={y < 52 ? 43 : -32} textAnchor="middle" fill="white" fontSize="22" fontWeight="700">{["A", "B", "C"][i]}</text>
-          <circle r="34" fill="transparent" role="slider" tabIndex={0} className={styles.pin}
-            aria-label={["A", "B", "C"][i] + " 측정점 가로 위치"}
-            aria-valuemin={-47} aria-valuemax={47} aria-valuenow={Math.round(positions[i] * 50)}
-            onPointerDown={e => e.currentTarget.setPointerCapture(e.pointerId)}
-            onPointerMove={e => {
-              if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-              const matrix = e.currentTarget.ownerSVGElement!.getScreenCTM();
-              if (!matrix) return;
-              const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
-              relocate(i, (point.x - 340 + 86 * (depths[i] - .5)) / 288);
-            }}
-            onKeyDown={e => {
-              if (!["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
-              e.stopPropagation();
-              e.preventDefault();
-              const increment = e.key === "ArrowRight" || e.key === "ArrowUp" ? .02 : -.02;
-              relocate(i, e.key === "Home" ? -.94 : e.key === "End" ? .94 : positions[i] + increment);
-            }} />
-        </g>
-      ))}
-      <text x="340" y="468" fill="white" textAnchor="middle" fontSize="23" aria-live="polite">
-        총거리　{length.toFixed(1)} m
-      </text>
-    </svg>
-  );
-}
 
 function Shield() {
   const id = useId();

@@ -77,16 +77,6 @@
 @keyframes sweepOrbit { to { stroke-dashoffset: -160; } }
 @keyframes sound { from { scale: 1 .4; } to { scale: 1 1.3; } }
 
-.measurement { width: 100%; height: 100%; color: var(--tint); background: #091933; }
-.scan { animation: sweep 5s ease-in-out infinite alternate; }
-.pin { cursor: ew-resize; touch-action: none; }
-.pin:hover, .pin:focus-visible { fill: #a1d5ff48; stroke: #cceeff; outline: none; }
-.path { stroke-dasharray: 1; animation: draw 1.55s cubic-bezier(.16,.8,.26,1) both; }
-.ping { animation: ping 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes sweep { from { transform: translateX(-96%); } to { transform: translateX(0); } }
-@keyframes draw { from { stroke-dashoffset: 1; } }
-@keyframes ping { from { scale: .6; } to { scale: 2; opacity: 0; } }
-
 @media (hover: hover) {
   button:is(:hover,:focus-visible) .art img { transform: none; translate: 0 -5%; }
   button:is(:hover,:focus-visible) .art img + img { translate: 3% -18%; }
@@ -94,5 +84,5 @@
 }
 :global(body):has(dialog[open]) button .art * { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .art *, .measurement * { animation: none !important; transition: none !important; }
+  .art * { animation: none !important; transition: none !important; }
 }
